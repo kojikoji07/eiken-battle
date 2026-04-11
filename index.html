@@ -18,10 +18,10 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .dp2{background:rgba(255,200,0,.1);border:1px solid rgba(255,200,0,.3)}
 .dp3{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.3)}
 .dp .d-star{font-size:14px;display:block;margin-bottom:3px}
-.evol-row{display:flex;justify-content:center;gap:14px;margin-bottom:26px}
-.evol-item{text-align:center;font-size:11px;color:rgba(255,255,255,.5)}
-.evol-emoji{font-size:28px;display:block;margin-bottom:3px}
-.evol-arrow{font-size:16px;color:rgba(255,255,255,.2);display:flex;align-items:center;padding-bottom:16px}
+.evol-row{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin-bottom:26px}
+.evol-item{text-align:center;font-size:10px;color:rgba(255,255,255,.5)}
+.evol-img{width:52px;height:52px;object-fit:contain;display:block;margin:0 auto 4px;image-rendering:pixelated}
+.evol-arrow{font-size:16px;color:rgba(255,255,255,.2);padding-bottom:20px}
 .start-btn{background:linear-gradient(90deg,#ffd700,#ff8c00);border:none;border-radius:12px;padding:14px 44px;font-size:18px;font-weight:bold;color:#1a1040;cursor:pointer;transition:all .15s;box-shadow:0 4px 20px rgba(255,180,0,.3)}
 .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,180,0,.5)}
 
@@ -30,18 +30,21 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .stage-name-top{color:#ffd700;font-weight:bold}
 .score-top{color:rgba(255,255,255,.6)}
 
-.battle-field{position:relative;height:170px;background:linear-gradient(180deg,#080818 0%,#151535 45%,#2d5a27 72%,#1a3a16 100%);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.battle-field{position:relative;height:175px;background:linear-gradient(180deg,#080818 0%,#151535 45%,#2d5a27 72%,#1a3a16 100%);border-radius:14px;margin-bottom:12px;overflow:hidden}
 .stars{position:absolute;top:8px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.25);letter-spacing:16px}
-.ground-line{position:absolute;bottom:36px;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
-.char-block{position:absolute;bottom:38px;text-align:center;z-index:2}
-.char-block.player{left:45px}
-.char-block.enemy{right:45px}
-.char-emoji{font-size:52px;display:block;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}
-.char-label{font-size:9px;margin-top:2px;opacity:.7;white-space:nowrap}
+.ground-line{position:absolute;bottom:32px;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
+
+.char-block{position:absolute;bottom:30px;text-align:center;z-index:2}
+.char-block.player{left:20px}
+.char-block.enemy{right:20px}
+.char-img{width:90px;height:100px;object-fit:contain;display:block;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}
+.char-block.enemy .char-img{transform:scaleX(-1)} /* 敵は左向きに反転 */
+.char-label{font-size:9px;margin-top:2px;opacity:.7;white-space:nowrap;text-align:center}
 .char-label.p{color:#a0d0ff}.char-label.e{color:#ffb0a0}
+
 .dmg-num{position:absolute;font-weight:900;font-size:20px;z-index:10;pointer-events:none;animation:floatUp .9s ease forwards}
-.dmg-num.ed{right:55px;bottom:70px;color:#ffe000;text-shadow:0 0 10px #ff8800}
-.dmg-num.pd{left:55px;bottom:70px;color:#ff6666;text-shadow:0 0 10px #ff0000}
+.dmg-num.ed{right:55px;bottom:80px;color:#ffe000;text-shadow:0 0 10px #ff8800}
+.dmg-num.pd{left:55px;bottom:80px;color:#ff6666;text-shadow:0 0 10px #ff0000}
 @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.5)}}
 
 .hp-bars{display:flex;gap:10px;margin-bottom:10px}
@@ -53,7 +56,6 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .hp-fill.en{background:linear-gradient(90deg,#f7971e,#ffd200)}
 .hp-fill.lo{background:linear-gradient(90deg,#cc0000,#ff4444)}
 
-/* Word box */
 .word-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:border-color .3s}
 .word-box.normal{border-color:rgba(255,255,255,.1)}
 .word-box.wrong-state{border-color:rgba(255,80,80,.4);background:rgba(255,50,50,.05)}
@@ -66,12 +68,10 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .jp-word{font-size:28px;font-weight:900;text-align:center;margin-bottom:4px;letter-spacing:2px}
 .word-sub{font-size:11px;color:rgba(255,255,255,.35);text-align:center}
 
-/* Hint display */
 .hint-display{margin-top:8px;background:rgba(100,180,255,.1);border:1px solid rgba(100,180,255,.25);border-radius:8px;padding:7px 10px;text-align:center}
 .hint-text{font-size:16px;letter-spacing:4px;font-family:monospace;color:#a0d0ff;font-weight:bold}
 .hint-label{font-size:10px;color:rgba(160,210,255,.6);margin-bottom:3px}
 
-/* Wrong answer reveal */
 .wrong-reveal{margin-top:8px;border-radius:8px;overflow:hidden}
 .wr-row{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:13px}
 .wr-row.user-ans{background:rgba(255,80,80,.12);color:#ff9090}
@@ -79,7 +79,6 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .wr-icon{font-size:14px;flex-shrink:0}
 .wr-word{font-family:monospace;font-weight:bold;font-size:15px;letter-spacing:1px}
 
-/* Hint button */
 .hint-btn{width:100%;padding:7px;border:1px solid rgba(180,130,255,.3);border-radius:8px;background:rgba(140,80,255,.1);color:#c0a0ff;font-size:12px;cursor:pointer;transition:all .15s;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px}
 .hint-btn:hover:not(:disabled){background:rgba(140,80,255,.2);border-color:rgba(180,130,255,.5)}
 .hint-btn:disabled{opacity:.35;cursor:not-allowed}
@@ -96,6 +95,8 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .answer-input.ng-f{border-color:#cc3333;background:rgba(200,50,50,.15)}
 .atk-btn{padding:11px 14px;border:none;border-radius:10px;background:linear-gradient(90deg,#4776e6,#8e54e9);color:#fff;font-size:13px;font-weight:bold;cursor:pointer;transition:all .15s;white-space:nowrap}
 .atk-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(100,100,255,.4)}
+.escape-btn{padding:11px 12px;border:1px solid rgba(255,150,50,.3);border-radius:10px;background:rgba(200,80,30,.15);color:#ffaa70;font-size:12px;font-weight:bold;cursor:pointer;transition:all .15s;white-space:nowrap}
+.escape-btn:hover{background:rgba(200,80,30,.28);border-color:rgba(255,150,50,.5)}
 
 .msg-box{text-align:center;min-height:24px;font-size:12px;color:rgba(255,255,255,.4);padding:2px}
 .msg-box.ok{color:#7dff7d}.msg-box.ng{color:#ff8080}.msg-box.info{color:#ffd700}
@@ -108,21 +109,20 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .hp-heal{color:#7dff7d;font-size:13px;text-align:center;animation:floatUp .9s ease forwards;position:absolute;left:50%;transform:translateX(-50%);bottom:80px;z-index:10;white-space:nowrap;font-weight:bold}
 
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}60%{transform:translateX(9px)}}
-@keyframes atkR{0%,100%{transform:translateX(0)}50%{transform:translateX(52px)}}
-@keyframes atkL{0%,100%{transform:translateX(0)}50%{transform:translateX(-52px)}}
-@keyframes evolve{0%,100%{filter:drop-shadow(0 4px 10px rgba(0,0,0,.7)) brightness(1)}30%,70%{filter:drop-shadow(0 0 30px gold) brightness(3)}50%{filter:drop-shadow(0 0 50px gold) brightness(6) saturate(2)}}
+@keyframes atkR{0%,100%{transform:translateX(0)}50%{transform:translateX(55px)}}
+@keyframes atkL{0%,100%{transform:translateX(0) scaleX(-1)}50%{transform:translateX(-55px) scaleX(-1)}}
+@keyframes evolve{0%,100%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.8)) brightness(1)}30%,70%{filter:drop-shadow(0 0 20px gold) brightness(2.5)}50%{filter:drop-shadow(0 0 40px gold) brightness(5) saturate(2)}}
 @keyframes fadeIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
-.a-shake{animation:shake .35s ease}
-.a-atkR{animation:atkR .4s ease}
-.a-atkL{animation:atkL .4s ease}
-.a-evolve{animation:evolve 1.1s ease}
+.a-shake .char-img{animation:shake .35s ease}
+.a-atkR .char-img{animation:atkR .4s ease}
+.a-atkL .char-img{animation:atkL .4s ease}
+.a-evolve .char-img{animation:evolve 1.1s ease}
 .fade-in{animation:fadeIn .35s ease}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-// lv1=かんたん(1dmg) lv2=ふつう(2dmg) lv3=むずかしい(3dmg)
 const WORDS=[
   {jp:'犬',en:'dog',lv:1},{jp:'猫',en:'cat',lv:1},{jp:'鳥',en:'bird',lv:1},
   {jp:'魚',en:'fish',lv:1},{jp:'目',en:'eye',lv:1},{jp:'耳',en:'ear',lv:1},
@@ -138,7 +138,6 @@ const WORDS=[
   {jp:'店',en:'store',lv:1},{jp:'夢',en:'dream',lv:1},{jp:'心',en:'heart',lv:1},
   {jp:'声',en:'voice',lv:1},{jp:'川',en:'river',lv:1},{jp:'夏',en:'summer',lv:1},
   {jp:'春',en:'spring',lv:1},{jp:'冬',en:'winter',lv:1},{jp:'道',en:'road',lv:1},
-
   {jp:'美しい',en:'beautiful',lv:2},{jp:'答え',en:'answer',lv:2},
   {jp:'質問',en:'question',lv:2},{jp:'駅',en:'station',lv:2},
   {jp:'図書館',en:'library',lv:2},{jp:'病院',en:'hospital',lv:2},
@@ -162,84 +161,90 @@ const WORDS=[
   {jp:'空腹の',en:'hungry',lv:2},{jp:'眠い',en:'sleepy',lv:2},
   {jp:'建物',en:'building',lv:2},{jp:'計画',en:'plan',lv:2},
   {jp:'問題',en:'problem',lv:2},{jp:'メッセージ',en:'message',lv:2},
-
   {jp:'記念品',en:'souvenir',lv:3},{jp:'荷物',en:'luggage',lv:3},
   {jp:'パスポート',en:'passport',lv:3},{jp:'予約',en:'reservation',lv:3},
   {jp:'受付',en:'reception',lv:3},{jp:'ボランティア',en:'volunteer',lv:3},
-  {jp:'環境',en:'environment',lv:3},{jp:'自然',en:'nature',lv:3},
-  {jp:'日記',en:'diary',lv:3},{jp:'切手',en:'stamp',lv:3},
-  {jp:'外国語',en:'foreign language',lv:3},{jp:'観光地',en:'sightseeing spot',lv:3},
+  {jp:'環境',en:'environment',lv:3},{jp:'日記',en:'diary',lv:3},
+  {jp:'切手',en:'stamp',lv:3},{jp:'観光',en:'sightseeing',lv:3},
 ];
 
-const ALTS={airplane:['plane','aeroplane'],autumn:['fall'],easy:['simple'],store:['shop'],'foreign language':['foreign'],nature:['natural']};
+const ALTS={airplane:['plane','aeroplane'],autumn:['fall'],store:['shop']};
 
 const STAGES=[
-  {name:'見習い魔法使い',emoji:'🧙',kills:0},
-  {name:'冒険者',emoji:'🧝',kills:3},
-  {name:'勇者',emoji:'🦸',kills:7},
-  {name:'伝説の英雄',emoji:'👑',kills:12},
+  {name:'見習い',   img:'player1.png', kills:0},
+  {name:'冒険者',   img:'player2.png', kills:3},
+  {name:'勇者',     img:'player3.png', kills:7},
+  {name:'伝説の英雄',img:'player4.png', kills:12},
 ];
 
 const ENEMIES=[
-  {name:'スライム',emoji:'🟢',hp:5},
-  {name:'コウモリ',emoji:'🦇',hp:7},
-  {name:'ゴブリン',emoji:'👺',hp:9},
-  {name:'スケルトン',emoji:'💀',hp:11},
-  {name:'オーク',emoji:'🐗',hp:14},
-  {name:'ダークウィザード',emoji:'🧟',hp:18},
-  {name:'ドラゴン',emoji:'🐉',hp:24},
+  {name:'スライム',   img:'enemy1.png', hp:5},
+  {name:'コウモリ',   img:'enemy2.png', hp:7},
+  {name:'ゴブリン',   img:'enemy3.png', hp:9},
+  {name:'スケルトン', img:'enemy4.png', hp:11},
+  {name:'ゾンビ',     img:'enemy5.png', hp:14},
+  {name:'アラクネ',   img:'enemy6.png', hp:18},
+  {name:'ドラゴン',   img:'enemy7.png', hp:24},
 ];
 
 const DIFF_INFO={
   1:{label:'★☆☆ かんたん',cls:'lv1',dmgTxt:'⚔️×1'},
-  2:{label:'★★☆ ふつう',cls:'lv2',dmgTxt:'⚔️×2'},
+  2:{label:'★★☆ ふつう',  cls:'lv2',dmgTxt:'⚔️×2'},
   3:{label:'★★★ むずかしい',cls:'lv3',dmgTxt:'⚔️×3'},
 };
 
-let S={}, words=[], wIdx=0, locked=false;
+// --- Audio ---
+const BGM=new Audio('bgm.mp3'); BGM.loop=true; BGM.volume=0.5;
+const SE={attack:new Audio('se_attack.mp3'),hint:new Audio('se_hint.mp3'),levelup:new Audio('se_levelup.mp3')};
+function playBGM(){BGM.currentTime=0;BGM.play().catch(()=>{});}
+function stopBGM(){BGM.pause();BGM.currentTime=0;}
+function playSE(n){const s=SE[n];if(!s)return;s.currentTime=0;s.play().catch(()=>{});}
+
+let S={},words=[],wIdx=0,locked=false;
 
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 
 function initGame(){
-  words=shuffle(WORDS); wIdx=0;
+  words=shuffle(WORDS);wIdx=0;
   const e=ENEMIES[0];
   S={screen:'battle',pHP:8,pMaxHP:8,kills:0,stageIdx:0,eTypeIdx:0,
      eHP:e.hp,eMaxHP:e.hp,score:0,streak:0,maxStreak:0,ok:0,ng:0,
      hints:3,hintShown:false,hintText:'',wrongData:null};
   locked=false;
+  playBGM();
   render();
   setTimeout(()=>document.getElementById('ai')?.focus(),80);
 }
 
-function word(){
-  if(wIdx>=words.length){words=shuffle(WORDS);wIdx=0;}
-  return words[wIdx];
-}
+function word(){if(wIdx>=words.length){words=shuffle(WORDS);wIdx=0;}return words[wIdx];}
 
-function stageIdx(k){
-  let s=0;
-  for(let i=STAGES.length-1;i>=0;i--){if(k>=STAGES[i].kills){s=i;break;}}
-  return s;
-}
+function stageIdx(k){let s=0;for(let i=STAGES.length-1;i>=0;i--){if(k>=STAGES[i].kills){s=i;break;}}return s;}
 
-function makeHint(en){
-  // first letter + underscore per remaining char
-  return en[0].toUpperCase() + ' ' + Array.from({length:en.length-1},()=>'_').join(' ') + `  （${en.length}文字）`;
-}
+function makeHint(en){return en[0].toUpperCase()+' '+Array.from({length:en.length-1},()=>'_').join(' ')+'　（'+en.length+'文字）';}
 
-function check(ans,en){
-  if(ans===en)return true;
-  const alts=ALTS[en]||[];
-  return alts.includes(ans);
-}
+function check(ans,en){if(ans===en)return true;return(ALTS[en]||[]).includes(ans);}
 
 function showHintMagic(){
   if(locked||S.hints<=0||S.hintShown)return;
-  S.hints--;
-  S.hintShown=true;
+  S.hints--;S.hintShown=true;S.wrongData=null;
   S.hintText=makeHint(word().en);
+  playSE('hint');
   render();
   document.getElementById('ai')?.focus();
+}
+
+function handleEscape(){
+  if(locked)return;
+  const w=word();locked=true;
+  S.hintShown=false;S.hintText='';S.streak=0;
+  S.wrongData={user:'（逃げた）',correct:w.en.toLowerCase(),escaped:true};
+  S.ng++;
+  anim('pe','a-shake',400);
+  dmgNum('pd','💨 -1');
+  msg('逃げた！ HP-1…','ng');
+  wIdx++;S.pHP=Math.max(0,S.pHP-1);
+  if(S.pHP<=0){stopBGM();setTimeout(()=>{S.screen='gameover';render();},800);}
+  else{setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},500);}
 }
 
 function handleSubmit(){
@@ -248,107 +253,62 @@ function handleSubmit(){
   if(!inp)return;
   const ans=inp.value.trim().toLowerCase();
   if(!ans)return;
-
-  const w=word();
-  const correct=w.en.toLowerCase();
-  const dmg=w.lv;
-  locked=true;
-
-  // Reset hint & wrong for next question
-  S.hintShown=false; S.hintText='';
+  const w=word();const correct=w.en.toLowerCase();const dmg=w.lv;
+  locked=true;S.hintShown=false;S.hintText='';S.wrongData=null;
 
   if(check(ans,correct)){
-    S.ok++; S.streak++;
-    if(S.streak>S.maxStreak)S.maxStreak=S.streak;
+    S.ok++;S.streak++;if(S.streak>S.maxStreak)S.maxStreak=S.streak;
     S.score+=dmg*10+(S.streak>1?(S.streak-1)*3:0);
-    S.wrongData=null;
-    inp.classList.add('ok-f');
-    setTimeout(()=>inp.classList.remove('ok-f'),350);
-    anim('pe','a-atkR',450);
-    const stars='⚔️'.repeat(dmg);
-    dmgNum('ed',`${stars} -${dmg}`);
-
+    inp.classList.add('ok-f');setTimeout(()=>inp.classList.remove('ok-f'),350);
+    playSE('attack');anim('pe','a-atkR',450);
+    dmgNum('ed','⚔️'.repeat(dmg)+' -'+dmg);
     const msgs=['ナイスアタック！','グッドジョブ！','パーフェクト！','すごい！','やるね！','エクセレント！'];
-    msg(msgs[Math.floor(Math.random()*msgs.length)]+` ✨ "${correct}"`,'ok');
-    inp.value=''; wIdx++;
-    S.eHP-=dmg;
-
+    msg(msgs[Math.floor(Math.random()*msgs.length)]+' ✨ "'+correct+'"','ok');
+    inp.value='';wIdx++;S.eHP-=dmg;
     if(S.eHP<=0){
       S.kills++;
-      const prevStage=S.stageIdx;
-      S.stageIdx=stageIdx(S.kills);
+      const prevStage=S.stageIdx;S.stageIdx=stageIdx(S.kills);
       const evolved=S.stageIdx>prevStage;
-      const eIdx=Math.min(Math.floor(S.kills/2),ENEMIES.length-1);
-      S.eTypeIdx=eIdx;
-      const nE=ENEMIES[S.eTypeIdx];
-      const bonus=Math.floor(S.kills/ENEMIES.length)*4;
-      S.eMaxHP=nE.hp+bonus; S.eHP=S.eMaxHP;
-      if(S.kills%5===0&&S.pHP<S.pMaxHP){
-        S.pHP=Math.min(S.pMaxHP,S.pHP+1);
-        setTimeout(()=>showHeal(),400);
-      }
+      S.eTypeIdx=Math.min(Math.floor(S.kills/2),ENEMIES.length-1);
+      const nE=ENEMIES[S.eTypeIdx];S.eMaxHP=nE.hp+Math.floor(S.kills/ENEMIES.length)*4;S.eHP=S.eMaxHP;
+      if(S.kills%5===0&&S.pHP<S.pMaxHP){S.pHP=Math.min(S.pMaxHP,S.pHP+1);setTimeout(()=>showHeal(),400);}
       if(evolved){
         setTimeout(()=>{
-          msg(`🌟 進化！ ${STAGES[S.stageIdx].emoji} ${STAGES[S.stageIdx].name} になった！`,'info');
+          playSE('levelup');
+          msg('🌟 進化！ '+STAGES[S.stageIdx].name+' になった！','info');
           anim('pe','a-evolve',1200);
           setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},1100);
         },400);
-      } else {
-        setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},450);
-      }
-    } else {
-      setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},350);
-    }
-
+      } else {setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},450);}
+    } else {setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},350);}
   } else {
-    S.ng++; S.streak=0;
-    S.wrongData={user:ans,correct:correct};
-    inp.classList.add('ng-f');
-    setTimeout(()=>inp.classList.remove('ng-f'),350);
-    anim('pe','a-shake',400);
-    anim('ee','a-atkL',450);
+    S.ng++;S.streak=0;
+    S.wrongData={user:ans,correct:correct,escaped:false};
+    inp.classList.add('ng-f');setTimeout(()=>inp.classList.remove('ng-f'),350);
+    anim('pe','a-shake',400);anim('ee','a-atkL',450);
     dmgNum('pd','💔 -1');
-    msg(`次の問題に進むには再度入力を！`,'ng');
-    inp.value=''; wIdx++;
-    S.pHP=Math.max(0,S.pHP-1);
-
-    if(S.pHP<=0){
-      setTimeout(()=>{S.screen='gameover';render();},800);
-    } else {
-      setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},500);
-    }
+    msg('次の問題に進むには再度入力を！','ng');
+    inp.value='';wIdx++;S.pHP=Math.max(0,S.pHP-1);
+    if(S.pHP<=0){stopBGM();setTimeout(()=>{S.screen='gameover';render();},800);}
+    else{setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},500);}
   }
 }
 
 function anim(id,cls,dur){
-  const el=document.getElementById(id);
-  if(!el)return;
-  el.classList.add(cls);
-  setTimeout(()=>el.classList.remove(cls),dur);
+  const el=document.getElementById(id);if(!el)return;
+  el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),dur);
 }
-
 function dmgNum(cls,txt){
-  const f=document.getElementById('bf');
-  if(!f)return;
-  const el=document.createElement('div');
-  el.className='dmg-num '+cls; el.textContent=txt;
-  f.appendChild(el); setTimeout(()=>el.remove(),950);
+  const f=document.getElementById('bf');if(!f)return;
+  const el=document.createElement('div');el.className='dmg-num '+cls;el.textContent=txt;
+  f.appendChild(el);setTimeout(()=>el.remove(),950);
 }
-
 function showHeal(){
-  const f=document.getElementById('bf');
-  if(!f)return;
-  const el=document.createElement('div');
-  el.className='hp-heal'; el.textContent='❤️ HP +1 回復！';
-  f.appendChild(el); setTimeout(()=>el.remove(),950);
+  const f=document.getElementById('bf');if(!f)return;
+  const el=document.createElement('div');el.className='hp-heal';el.textContent='❤️ HP +1 回復！';
+  f.appendChild(el);setTimeout(()=>el.remove(),950);
 }
-
-function msg(txt,type){
-  const el=document.getElementById('mb');
-  if(!el)return;
-  el.textContent=txt;
-  el.className='msg-box '+(type||'');
-}
+function msg(txt,type){const el=document.getElementById('mb');if(!el)return;el.textContent=txt;el.className='msg-box '+(type||'');}
 
 function render(){
   const app=document.getElementById('app');
@@ -356,13 +316,14 @@ function render(){
   if(S.screen==='gameover'){app.innerHTML=renderEnd();return;}
   app.innerHTML=renderBattle();
   document.getElementById('ab')?.addEventListener('click',handleSubmit);
-  document.getElementById('ai')?.addEventListener('keydown',e=>{if(e.key==='Enter')handleSubmit();});
+  document.getElementById('eb')?.addEventListener('click',handleEscape);
   document.getElementById('hb')?.addEventListener('click',showHintMagic);
+  document.getElementById('ai')?.addEventListener('keydown',e=>{if(e.key==='Enter')handleSubmit();if(e.key==='Escape')handleEscape();});
 }
 
 function renderStart(){
   const evRows=STAGES.map((s,i)=>
-    `<div class="evol-item"><span class="evol-emoji">${s.emoji}</span>${s.name}</div>${i<STAGES.length-1?'<div class="evol-arrow">→</div>':''}`
+    `<div class="evol-item"><img src="${s.img}" class="evol-img" onerror="this.style.fontSize='28px';this.outerHTML='<span style=\\'font-size:28px;display:block;margin-bottom:4px\\'>🧙</span>'">${s.name}</div>${i<STAGES.length-1?'<div class="evol-arrow">→</div>':''}`
   ).join('');
   return `<div class="start-screen fade-in">
     <div class="game-title">⚔️ 英検バトル ⚔️</div>
@@ -378,47 +339,30 @@ function renderStart(){
 }
 
 function renderBattle(){
-  const w=word();
-  const st=STAGES[S.stageIdx];
-  const en=ENEMIES[S.eTypeIdx];
+  const w=word();const st=STAGES[S.stageIdx];const en=ENEMIES[S.eTypeIdx];
   const di=DIFF_INFO[w.lv];
-  const pPct=Math.max(0,(S.pHP/S.pMaxHP)*100);
-  const ePct=Math.max(0,(S.eHP/S.eMaxHP)*100);
+  const pPct=Math.max(0,(S.pHP/S.pMaxHP)*100);const ePct=Math.max(0,(S.eHP/S.eMaxHP)*100);
   const dots=Array.from({length:5},(_,i)=>`<div class="sd ${i<Math.min(S.streak,5)?'on':''}"></div>`).join('');
-
-  const hintDisabled=(S.hints<=0||S.hintShown||!!S.wrongData)?'disabled':'';
-  const hintLabel=S.hints>0
-    ? `🔮 ヒント魔法を使う（残り${S.hints}回）`
-    : `🔮 ヒント魔法 使い切り`;
-
-  const hintBlock=S.hintShown?`
-    <div class="hint-display">
-      <div class="hint-label">🔮 ヒント</div>
-      <div class="hint-text">${S.hintText}</div>
-    </div>`:'';
-
-  const wrongBlock=S.wrongData?`
-    <div class="wrong-reveal">
-      <div class="wr-row user-ans"><span class="wr-icon">✗</span><span>あなたの答え：</span><span class="wr-word">${S.wrongData.user}</span></div>
-      <div class="wr-row correct-ans"><span class="wr-icon">✓</span><span>正解：</span><span class="wr-word">${S.wrongData.correct}</span></div>
-    </div>`:'';
-
+  const hintDisabled=(S.hints<=0||S.hintShown)?'disabled':'';
+  const hintLabel=S.hints>0?`🔮 ヒント魔法を使う（残り${S.hints}回）`:`🔮 ヒント魔法 使い切り`;
+  const hintBlock=S.hintShown?`<div class="hint-display"><div class="hint-label">🔮 ヒント</div><div class="hint-text">${S.hintText}</div></div>`:'';
+  const wrongBlock=S.wrongData?`<div class="wrong-reveal"><div style="font-size:10px;color:rgba(255,150,150,.6);margin-bottom:3px">${S.wrongData.escaped?'💨 逃げた問題の正解':'📖 前の問題の正解'}</div><div class="wr-row user-ans"><span class="wr-icon">✗</span><span>あなたの答え：</span><span class="wr-word">${S.wrongData.user}</span></div><div class="wr-row correct-ans"><span class="wr-icon">✓</span><span>正解：</span><span class="wr-word">${S.wrongData.correct}</span></div></div>`:'';
   const wbState=S.wrongData?'wrong-state':'normal';
 
   return `<div class="battle-screen fade-in">
     <div class="top-bar">
-      <span class="stage-name-top">${st.emoji} ${st.name}</span>
+      <span class="stage-name-top">⚔️ ${st.name}</span>
       <span class="score-top">⭐${S.score}pts　撃破:${S.kills}</span>
     </div>
     <div class="battle-field" id="bf">
       <div class="stars">★ ★ ★ ★ ★</div>
       <div class="ground-line"></div>
-      <div class="char-block player">
-        <span class="char-emoji" id="pe">${st.emoji}</span>
+      <div class="char-block player" id="pe">
+        <img src="${st.img}" class="char-img" alt="${st.name}">
         <div class="char-label p">${st.name}</div>
       </div>
-      <div class="char-block enemy">
-        <span class="char-emoji" id="ee">${en.emoji}</span>
+      <div class="char-block enemy" id="ee">
+        <img src="${en.img}" class="char-img" alt="${en.name}">
         <div class="char-label e">${en.name}</div>
       </div>
     </div>
@@ -439,17 +383,16 @@ function renderBattle(){
       </div>
       <div class="jp-word">${w.jp}</div>
       <div class="word-sub">${S.wrongData?'':'英語で入力してください'}</div>
-      ${hintBlock}
-      ${wrongBlock}
+      ${hintBlock}${wrongBlock}
     </div>
     <button id="hb" class="hint-btn" ${hintDisabled}>${hintLabel}</button>
     <div class="streak-row">
-      <span>連続正解</span>
-      <div class="sdots">${dots}</div>
-      <span>${S.streak>=5?`🔥 ×${S.streak}`:S.streak+'/5'}</span>
+      <span>連続正解</span><div class="sdots">${dots}</div>
+      <span>${S.streak>=5?'🔥 ×'+S.streak:S.streak+'/5'}</span>
       ${S.streak>=5?'<span style="color:#ffd700;font-size:10px">ボーナス！</span>':''}
     </div>
     <div class="inp-row">
+      <button id="eb" class="escape-btn">💨 逃げる</button>
       <input id="ai" class="answer-input" type="text" placeholder="英語で入力..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"/>
       <button id="ab" class="atk-btn">⚔️ 攻撃！</button>
     </div>
@@ -458,14 +401,12 @@ function renderBattle(){
 }
 
 function renderEnd(){
-  const st=STAGES[S.stageIdx];
-  const total=S.ok+S.ng;
-  const acc=total?Math.round(S.ok/total*100):0;
+  const st=STAGES[S.stageIdx];const total=S.ok+S.ng;const acc=total?Math.round(S.ok/total*100):0;
   return `<div class="end-screen fade-in">
     <div style="font-size:56px;margin-bottom:10px">💀</div>
     <h2 style="color:#ff6666">ゲームオーバー</h2>
     <div class="final-stats">
-      <div>最終進化：${st.emoji} <strong>${st.name}</strong></div>
+      <div>最終進化：<strong>${st.name}</strong></div>
       <div>スコア：⭐ <strong>${S.score}</strong> pts</div>
       <div>敵撃破数：<strong>${S.kills}</strong> 体</div>
       <div>正解数：<strong>${S.ok}</strong> / ${total}（正答率 ${acc}%）</div>
@@ -476,10 +417,7 @@ function renderEnd(){
   </div>`;
 }
 
-(function(){
-  S={screen:'start'};
-  document.getElementById('app').innerHTML=renderStart();
-})();
+(function(){S={screen:'start'};document.getElementById('app').innerHTML=renderStart();})();
 </script>
 </body>
 </html>
