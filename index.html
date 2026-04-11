@@ -38,7 +38,8 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .char-block.player{left:20px}
 .char-block.enemy{right:20px}
 .char-img{width:90px;height:100px;object-fit:contain;display:block;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}
-.char-block.enemy .char-img{transform:scaleX(-1)} /* 敵は左向きに反転 */
+.char-block.enemy .char-img{transform:scaleX(-1);} /* 画像だけ反転・ラベルは反転しない */
+.char-fallback{font-size:64px;line-height:1;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}
 .char-label{font-size:9px;margin-top:2px;opacity:.7;white-space:nowrap;text-align:center}
 .char-label.p{color:#a0d0ff}.char-label.e{color:#ffb0a0}
 
@@ -171,20 +172,20 @@ const WORDS=[
 const ALTS={airplane:['plane','aeroplane'],autumn:['fall'],store:['shop']};
 
 const STAGES=[
-  {name:'見習い',   img:'player1.png', kills:0},
-  {name:'冒険者',   img:'player2.png', kills:3},
-  {name:'勇者',     img:'player3.png', kills:7},
-  {name:'伝説の英雄',img:'player4.png', kills:12},
+  {name:'見習い',    img:'player1.png', emoji:'🧙', kills:0},
+  {name:'冒険者',    img:'player2.png', emoji:'🧝', kills:3},
+  {name:'勇者',      img:'player3.png', emoji:'🦸', kills:7},
+  {name:'伝説の英雄',img:'player4.png', emoji:'👑', kills:12},
 ];
 
 const ENEMIES=[
-  {name:'スライム',   img:'enemy1.png', hp:5},
-  {name:'コウモリ',   img:'enemy2.png', hp:7},
-  {name:'ゴブリン',   img:'enemy3.png', hp:9},
-  {name:'スケルトン', img:'enemy4.png', hp:11},
-  {name:'ゾンビ',     img:'enemy5.png', hp:14},
-  {name:'アラクネ',   img:'enemy6.png', hp:18},
-  {name:'ドラゴン',   img:'enemy7.png', hp:24},
+  {name:'スライム',   img:'enemy1.png', emoji:'🟢', hp:5},
+  {name:'コウモリ',   img:'enemy2.png', emoji:'🦇', hp:7},
+  {name:'ゴブリン',   img:'enemy3.png', emoji:'👺', hp:9},
+  {name:'スケルトン', img:'enemy4.png', emoji:'💀', hp:11},
+  {name:'ゾンビ',     img:'enemy5.png', emoji:'🧟', hp:14},
+  {name:'アラクネ',   img:'enemy6.png', emoji:'🕷️', hp:18},
+  {name:'ドラゴン',   img:'enemy7.png', emoji:'🐉', hp:24},
 ];
 
 const DIFF_INFO={
@@ -358,11 +359,13 @@ function renderBattle(){
       <div class="stars">★ ★ ★ ★ ★</div>
       <div class="ground-line"></div>
       <div class="char-block player" id="pe">
-        <img src="${st.img}" class="char-img" alt="${st.name}">
+        <img src="${st.img}" class="char-img" alt="${st.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="char-fallback" style="display:none">${st.emoji}</span>
         <div class="char-label p">${st.name}</div>
       </div>
       <div class="char-block enemy" id="ee">
-        <img src="${en.img}" class="char-img" alt="${en.name}">
+        <img src="${en.img}" class="char-img" alt="${en.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="char-fallback" style="display:none">${en.emoji}</span>
         <div class="char-label e">${en.name}</div>
       </div>
     </div>
