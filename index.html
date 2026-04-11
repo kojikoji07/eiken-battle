@@ -8,7 +8,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#fff}
 #app{width:100%;max-width:460px;padding:12px}
-
 .start-screen{text-align:center;background:linear-gradient(160deg,#1a1040,#0d2a40);border-radius:20px;padding:36px 24px;border:1px solid rgba(100,150,255,.2);box-shadow:0 0 60px rgba(80,80,255,.2)}
 .game-title{font-size:24px;font-weight:900;background:linear-gradient(90deg,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
 .game-subtitle{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:20px;line-height:1.7}
@@ -24,30 +23,25 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .evol-arrow{font-size:16px;color:rgba(255,255,255,.2);padding-bottom:20px}
 .start-btn{background:linear-gradient(90deg,#ffd700,#ff8c00);border:none;border-radius:12px;padding:14px 44px;font-size:18px;font-weight:bold;color:#1a1040;cursor:pointer;transition:all .15s;box-shadow:0 4px 20px rgba(255,180,0,.3)}
 .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,180,0,.5)}
-
 .battle-screen{background:linear-gradient(160deg,#1a1040,#0d2a40);border-radius:20px;padding:14px;border:1px solid rgba(100,150,255,.2);box-shadow:0 0 60px rgba(80,80,255,.2)}
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px}
 .stage-name-top{color:#ffd700;font-weight:bold}
 .score-top{color:rgba(255,255,255,.6)}
-
 .battle-field{position:relative;height:175px;background:linear-gradient(180deg,#080818 0%,#151535 45%,#2d5a27 72%,#1a3a16 100%);border-radius:14px;margin-bottom:12px;overflow:hidden}
 .stars{position:absolute;top:8px;width:100%;text-align:center;font-size:7px;color:rgba(255,255,255,.25);letter-spacing:16px}
 .ground-line{position:absolute;bottom:32px;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
-
 .char-block{position:absolute;bottom:30px;text-align:center;z-index:2}
 .char-block.player{left:20px}
 .char-block.enemy{right:20px}
 .char-img{width:90px;height:100px;object-fit:contain;display:block;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}
-.char-block.enemy .char-img{transform:scaleX(-1);} /* 画像だけ反転・ラベルは反転しない */
+/* 敵は反転しない - 画像がすでに左向き */
 .char-fallback{font-size:64px;line-height:1;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}
 .char-label{font-size:9px;margin-top:2px;opacity:.7;white-space:nowrap;text-align:center}
 .char-label.p{color:#a0d0ff}.char-label.e{color:#ffb0a0}
-
 .dmg-num{position:absolute;font-weight:900;font-size:20px;z-index:10;pointer-events:none;animation:floatUp .9s ease forwards}
 .dmg-num.ed{right:55px;bottom:80px;color:#ffe000;text-shadow:0 0 10px #ff8800}
 .dmg-num.pd{left:55px;bottom:80px;color:#ff6666;text-shadow:0 0 10px #ff0000}
 @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.5)}}
-
 .hp-bars{display:flex;gap:10px;margin-bottom:10px}
 .hp-con{flex:1}
 .hp-label{font-size:10px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;margin-bottom:3px}
@@ -56,7 +50,6 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .hp-fill.pl{background:linear-gradient(90deg,#56ab2f,#a8e063)}
 .hp-fill.en{background:linear-gradient(90deg,#f7971e,#ffd200)}
 .hp-fill.lo{background:linear-gradient(90deg,#cc0000,#ff4444)}
-
 .word-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;margin-bottom:8px;transition:border-color .3s}
 .word-box.normal{border-color:rgba(255,255,255,.1)}
 .word-box.wrong-state{border-color:rgba(255,80,80,.4);background:rgba(255,50,50,.05)}
@@ -68,27 +61,22 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .dmg-badge{font-size:11px;color:rgba(255,255,255,.5)}
 .jp-word{font-size:28px;font-weight:900;text-align:center;margin-bottom:4px;letter-spacing:2px}
 .word-sub{font-size:11px;color:rgba(255,255,255,.35);text-align:center}
-
 .hint-display{margin-top:8px;background:rgba(100,180,255,.1);border:1px solid rgba(100,180,255,.25);border-radius:8px;padding:7px 10px;text-align:center}
-.hint-text{font-size:16px;letter-spacing:4px;font-family:monospace;color:#a0d0ff;font-weight:bold}
+.hint-text{font-size:15px;letter-spacing:3px;font-family:monospace;color:#a0d0ff;font-weight:bold;word-break:break-all}
 .hint-label{font-size:10px;color:rgba(160,210,255,.6);margin-bottom:3px}
-
 .wrong-reveal{margin-top:8px;border-radius:8px;overflow:hidden}
 .wr-row{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:13px}
 .wr-row.user-ans{background:rgba(255,80,80,.12);color:#ff9090}
 .wr-row.correct-ans{background:rgba(80,220,80,.12);color:#80e080}
 .wr-icon{font-size:14px;flex-shrink:0}
 .wr-word{font-family:monospace;font-weight:bold;font-size:15px;letter-spacing:1px}
-
 .hint-btn{width:100%;padding:7px;border:1px solid rgba(180,130,255,.3);border-radius:8px;background:rgba(140,80,255,.1);color:#c0a0ff;font-size:12px;cursor:pointer;transition:all .15s;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px}
 .hint-btn:hover:not(:disabled){background:rgba(140,80,255,.2);border-color:rgba(180,130,255,.5)}
 .hint-btn:disabled{opacity:.35;cursor:not-allowed}
-
 .streak-row{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.45);margin-bottom:7px}
 .sdots{display:flex;gap:3px}
 .sd{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .2s}
 .sd.on{background:#ffd700;box-shadow:0 0 6px #ffd700}
-
 .inp-row{display:flex;gap:7px;margin-bottom:7px}
 .answer-input{flex:1;padding:11px 13px;border-radius:10px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:17px;outline:none;transition:border-color .2s,background .2s;font-family:inherit}
 .answer-input:focus{border-color:rgba(100,180,255,.45);background:rgba(100,180,255,.07)}
@@ -98,20 +86,17 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 .atk-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(100,100,255,.4)}
 .escape-btn{padding:11px 12px;border:1px solid rgba(255,150,50,.3);border-radius:10px;background:rgba(200,80,30,.15);color:#ffaa70;font-size:12px;font-weight:bold;cursor:pointer;transition:all .15s;white-space:nowrap}
 .escape-btn:hover{background:rgba(200,80,30,.28);border-color:rgba(255,150,50,.5)}
-
 .msg-box{text-align:center;min-height:24px;font-size:12px;color:rgba(255,255,255,.4);padding:2px}
 .msg-box.ok{color:#7dff7d}.msg-box.ng{color:#ff8080}.msg-box.info{color:#ffd700}
-
 .end-screen{text-align:center;background:linear-gradient(160deg,#1a1040,#0d2a40);border-radius:20px;padding:36px 24px;border:1px solid rgba(100,150,255,.2);box-shadow:0 0 60px rgba(80,80,255,.2)}
 .end-screen h2{font-size:26px;margin-bottom:10px}
 .final-stats{background:rgba(255,255,255,.05);border-radius:12px;padding:14px;margin:18px 0;font-size:13px;line-height:2.1;color:rgba(255,255,255,.8)}
 .retry-btn{background:linear-gradient(90deg,#4776e6,#8e54e9);border:none;border-radius:12px;padding:12px 32px;font-size:15px;font-weight:bold;color:#fff;cursor:pointer;transition:all .15s}
 .retry-btn:hover{transform:scale(1.05)}
 .hp-heal{color:#7dff7d;font-size:13px;text-align:center;animation:floatUp .9s ease forwards;position:absolute;left:50%;transform:translateX(-50%);bottom:80px;z-index:10;white-space:nowrap;font-weight:bold}
-
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}60%{transform:translateX(9px)}}
 @keyframes atkR{0%,100%{transform:translateX(0)}50%{transform:translateX(55px)}}
-@keyframes atkL{0%,100%{transform:translateX(0) scaleX(-1)}50%{transform:translateX(-55px) scaleX(-1)}}
+@keyframes atkL{0%,100%{transform:translateX(0)}50%{transform:translateX(-55px)}}
 @keyframes evolve{0%,100%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.8)) brightness(1)}30%,70%{filter:drop-shadow(0 0 20px gold) brightness(2.5)}50%{filter:drop-shadow(0 0 40px gold) brightness(5) saturate(2)}}
 @keyframes fadeIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
 .a-shake .char-img{animation:shake .35s ease}
@@ -124,8 +109,7 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0d0d1a;min-height:100v
 <body>
 <div id="app"></div>
 <script>
-// 難易度自動判定：単語数1かつ5文字以内→lv1, 単語数1-2かつ12文字以内→lv2, それ以外→lv3
-function _lv(en){const w=en.trim().split(/\s+/);return w.length===1&&en.length<=5?1:w.length<=2&&en.length<=12?2:3;}
+// ===== 単語データ =====
 const RAW=[
 ['有名な','famous'],['週末に','weekend'],['まもなく','soon'],['まだ','still'],['人気の','popular'],
 ['練習する','practice'],['の間','during'],['楽しむ','enjoy'],['お気に入りの','favorite'],['を売る','sell'],
@@ -223,219 +207,276 @@ const RAW=[
 ['個人の','personal'],['前もって','in advance'],['中退する','drop out'],['独立','independence'],['優しい','gentle'],
 ['少しの間','a second'],['叫ぶ','shout'],['普通の','ordinary'],['ますます多くの','more and more'],['多くの','many'],
 ['文','sentence'],['まで','up until'],['全ての','whole'],['書道','calligraphy'],['落ち着いた','calm'],
-['失敗する','fail'],['すぎる','too ～ for'],['何千もの','thousands of'],['とてもなので','so ～ that ～'],['不幸な','unhappy'],
-['健康な','well'],['暴力','violence'],['すばらしい','awesome'],['敵','enemy'],['だれか','someone'],
-['矢','arrow'],['面倒','bother'],['戦う','fight'],['の価値がある','worth'],['習慣','custom'],
-['送った','sent'],['を発表する','announce'],['違法な','illegal'],['電子の','electronic'],['最新の','latest'],
-['急ぐ','hurry'],['避難所','shelter'],['群衆','crowd'],['驚いたことには','surprisingly'],['バスで','by bus'],
-['を車に乗せる','give a ride'],['がん','cancer'],['毎分ごとに','every minutes'],['いっぱいにする','fill'],['多くとも','at most'],
-['道の途中で','on the way'],['綴り','spelling'],['ビール','beer'],['ガソリン','gas'],['二つとも','both of'],
-['核の','nuclear'],['との間','between'],['しようとする','try to'],['意見が合わない','disagree'],['を破壊する','destroy'],
-['まっすぐ行く','go straight'],['外食する','eat out'],['にしてほしい','would like to ～'],['宮殿','palace'],['焼く','bake'],
-['船員','sailor'],['にするように言う','tell to ～'],['頭脳','brain'],['電子機器','electronic device'],['解雇される','get fired'],
-['そばに立つ','stand by'],['国境','border'],['について学ぶ','learn about'],['存続可能な','sustainable'],['を勇気づける','encourage'],
-['通常の','usual'],['化石燃料','fossil fuel'],['死','death'],['発明家','inventor'],['生まれる','born'],
-['習慣','habit'],['地球','earth'],['散髪屋','barber'],['緊急事態','emergency'],['乗り込む','get on'],
-['地震','earthquake'],['もしもの場合に備えて','just in case'],['笑う','laugh'],['遠足','field trip'],['広がる','spread'],
-['経験から','from the experience'],['のような','such as'],['しましょう','Let us(Let\'s)'],['困難な','tough'],['唇','lip'],
+['失敗する','fail'],['不幸な','unhappy'],['健康な','well'],['暴力','violence'],['すばらしい','awesome'],
+['敵','enemy'],['だれか','someone'],['矢','arrow'],['面倒','bother'],['戦う','fight'],
+['の価値がある','worth'],['習慣','custom'],['送った','sent'],['を発表する','announce'],['違法な','illegal'],
+['電子の','electronic'],['最新の','latest'],['急ぐ','hurry'],['避難所','shelter'],['群衆','crowd'],
+['驚いたことには','surprisingly'],['バスで','by bus'],['を車に乗せる','give a ride'],['がん','cancer'],['いっぱいにする','fill'],
+['多くとも','at most'],['道の途中で','on the way'],['綴り','spelling'],['ビール','beer'],['ガソリン','gas'],
+['二つとも','both of'],['核の','nuclear'],['との間','between'],['しようとする','try to'],['意見が合わない','disagree'],
+['を破壊する','destroy'],['まっすぐ行く','go straight'],['外食する','eat out'],['宮殿','palace'],['焼く','bake'],
+['船員','sailor'],['頭脳','brain'],['解雇される','get fired'],['そばに立つ','stand by'],['国境','border'],
+['について学ぶ','learn about'],['存続可能な','sustainable'],['を勇気づける','encourage'],['通常の','usual'],['化石燃料','fossil fuel'],
+['死','death'],['発明家','inventor'],['生まれる','born'],['習慣','habit'],['地球','earth'],
+['散髪屋','barber'],['緊急事態','emergency'],['乗り込む','get on'],['地震','earthquake'],['笑う','laugh'],
+['遠足','field trip'],['広がる','spread'],['のような','such as'],['困難な','tough'],['唇','lip'],
 ['しっかりと','tightly'],['橋','bridge'],['送別会','farewell party'],['小学校','elementary school'],['大統領','president'],
 ['入学式','entrance ceremony'],['比較的','relatively'],['いつもとは限らない','not always'],['こぐ','row'],['運転した','drove'],
 ['低い','low'],['興奮をする','be excited'],['枝','branch'],['右側に','on your right'],['を信じる','believe in'],
-['共通の','common'],['発見する','discover'],['ネクタイ','tie'],['石炭','coal'],['頭痛がする','have a headache'],
-['の面倒を見る','care for'],['を承諾する','agree to'],['気軽にする','feel free to'],['風','wind'],['の場合には','in case of'],
-['これからは','from now on'],['考え','thought'],['大きな違いを生む','make all the difference'],['平和','peace'],['詩人','poet'],
-['だけでなくもまた','not only but also ～'],['した場合には','in case ～'],['もちろん','definitely'],['昇った','rose'],['書く','write down'],
-['で出来ている','be made of'],['国内の','domestic'],['ではなく','rather than'],['たいていの','most'],['休暇','vacation'],
-['を使い果たす','run out of'],['注意を引く','get attention'],['厳しい','strict'],['芸術的な','artistic'],['結論として','in conclusion'],
-['のほとんど','most of'],['ほとんどない','little'],['不思議に思う','wonder'],['戦争','war'],['年上の','senior'],
-['屋根','roof'],['税','tax'],['薬','medicine'],['落ちる','drop'],['何をすべきか','what to'],
-['東','east'],['欠席の','absent'],['生態系','ecosystem'],['読み書きのできない','illiterate'],['困っている','be in trouble'],
-['可能な','possible'],['急いで','in a hurry'],['紹介する','introduce'],['を禁止する','ban'],['土地','land'],
-['車で','by car'],['創造力のある','creative'],['外国へ','overseas'],['話合う','discuss'],['平らな','flat'],
-['日常の','daily'],['BよりAを好む','prefer A to B'],['希望を持っている','hopeful'],['これまでは','so far'],['一つずつ','one by one'],
-['一日中','all day long'],['砂漠','desert'],['の用意ができている','be ready for'],['港','port'],['研究者','researcher'],
-['笑顔で','with a smile'],['のものである','belong'],['海外で生活する','live abroad'],['実用的な','functional'],['で有名である','be famous for'],
-['電力','electricity'],['連絡を取り合う','keep in touch'],['葉','leaf'],['を設立する','establish'],['登る','climb'],
-['をびっくりさせる','amaze'],['谷','valley'],['正午に','at noon'],['を満足させる','satisfy'],['を輸送する','transport'],
-['人間','human being'],['吹く','blow'],['信じられないけど','believe it or not'],['月に1回の','monthly'],['秒','second'],
-['外へ出る','get out'],['であるけれど','although'],['絹','silk'],['絶滅の危機にさらされている','endangered'],['便利な','convenient'],
-['体育館','gym'],['先に行く','go ahead'],['を飼育する','breed'],['を包む','wrap'],['を増やす','increase'],
-['鉄道','railway'],['一方で','on the other hand'],['肩','shoulder'],['供給','supply'],['によれば','according to'],
-['を導く','lead'],['国家の','national'],['に頼み事を聞く','do a favor'],['足','foot'],['持ち帰り','take out'],
-['調査','survey'],['南','south'],['にをさせる','let'],['するために','so that ～'],['種類','sort'],
-['に到着する','arrive at'],['歩いて','on foot'],['宝石','jewel'],['に恋をする','fall in love with'],['だけれども','though'],
-['の危険にさらされている','be in danger of'],['死んだ','dead'],['百','hundred'],['実に','indeed'],['政府','government'],
-['田舎','countryside'],['量','amount'],['限られた','limited'],['気候','climate'],['故障して','out of order'],
-['人権','human rights'],['を囲む','surround'],['神聖な','holy'],['指示','instruction'],['浪費','waste'],
-['生き残る','survive'],['週刊の','weekly'],['壁に','on the wall'],['する直前である','be about to'],['雑誌','magazine'],
-['を蓄える','store'],['意見','opinion'],['毎日','day after day'],['怠け者の','lazy'],['差別','discrimination'],
+['共通の','common'],['発見する','discover'],['ネクタイ','tie'],['石炭','coal'],['の面倒を見る','care for'],
+['を承諾する','agree to'],['気軽にする','feel free to'],['風','wind'],['の場合には','in case of'],['これからは','from now on'],
+['考え','thought'],['平和','peace'],['詩人','poet'],['もちろん','definitely'],['昇った','rose'],
+['国内の','domestic'],['ではなく','rather than'],['たいていの','most'],['を使い果たす','run out of'],['注意を引く','get attention'],
+['厳しい','strict'],['芸術的な','artistic'],['結論として','in conclusion'],['のほとんど','most of'],['不思議に思う','wonder'],
+['戦争','war'],['年上の','senior'],['屋根','roof'],['税','tax'],['薬','medicine'],
+['落ちる','drop'],['東','east'],['欠席の','absent'],['生態系','ecosystem'],['可能な','possible'],
+['急いで','in a hurry'],['紹介する','introduce'],['を禁止する','ban'],['土地','land'],['車で','by car'],
+['創造力のある','creative'],['外国へ','overseas'],['話合う','discuss'],['平らな','flat'],['日常の','daily'],
+['希望を持っている','hopeful'],['これまでは','so far'],['一つずつ','one by one'],['一日中','all day long'],['砂漠','desert'],
+['港','port'],['研究者','researcher'],['笑顔で','with a smile'],['のものである','belong'],['実用的な','functional'],
+['電力','electricity'],['葉','leaf'],['を設立する','establish'],['登る','climb'],['をびっくりさせる','amaze'],
+['谷','valley'],['正午に','at noon'],['を満足させる','satisfy'],['を輸送する','transport'],['人間','human being'],
+['吹く','blow'],['月に1回の','monthly'],['秒','second'],['外へ出る','get out'],['であるけれど','although'],
+['絹','silk'],['便利な','convenient'],['体育館','gym'],['先に行く','go ahead'],['を飼育する','breed'],
+['を包む','wrap'],['を増やす','increase'],['鉄道','railway'],['肩','shoulder'],['供給','supply'],
+['によれば','according to'],['を導く','lead'],['国家の','national'],['足','foot'],['持ち帰り','take out'],
+['調査','survey'],['南','south'],['にをさせる','let'],['種類','sort'],['に到着する','arrive at'],
+['歩いて','on foot'],['宝石','jewel'],['だけれども','though'],['死んだ','dead'],['百','hundred'],
+['実に','indeed'],['政府','government'],['田舎','countryside'],['量','amount'],['限られた','limited'],
+['気候','climate'],['故障して','out of order'],['人権','human rights'],['を囲む','surround'],['神聖な','holy'],
+['指示','instruction'],['浪費','waste'],['生き残る','survive'],['週刊の','weekly'],['壁に','on the wall'],
+['雑誌','magazine'],['意見','opinion'],['毎日','day after day'],['怠け者の','lazy'],['差別','discrimination'],
 ['根','root'],['を折る','fold'],['それでも','even so'],['恐れて','afraid'],['少し','bit'],
-['の至る所に','all over'],['開発','development'],['蒸気','steam'],['愚かな','foolish'],['痛み','pain'],
-['AからBまで','from A to B'],['化学物質','chemical'],['を調査する','check out'],['言った','said'],['を捕まえる','capture'],
-['折鶴','paper crane'],['に関係している','be concerned with'],['にうんざりしている','be sick of'],['小さな','tiny'],['濡れている','wet'],
-['を乗りこえる','get over'],['を逮捕する','arrest'],['好奇心の強い','curious'],['にするように促す','encourage to ～'],['うまくやる','get along with'],
+['開発','development'],['蒸気','steam'],['愚かな','foolish'],['痛み','pain'],['化学物質','chemical'],
+['を調査する','check out'],['言った','said'],['を捕まえる','capture'],['折鶴','paper crane'],
+['小さな','tiny'],['濡れている','wet'],['を乗りこえる','get over'],['を逮捕する','arrest'],['好奇心の強い','curious'],
 ['不公平な','unfair'],['奇妙な','strange'],['注意深く','carefully'],['疲れて','tired'],['休憩する','take a rest'],
 ['ひどい','terrible'],['したいと思う','hope to'],['を受け入れる','accept'],['像','statue'],['その他に','else'],
-['法律','law'],['を確認する','check ～ out'],['文房具店','stationery shop'],['場所','site'],['を配る','hand out'],
-['を探索する','search for'],['決定','decision'],['来る日も来る日も','day in，day out'],['詳細に','in detail'],['増加','growth'],
-['文房具','stationery'],['上に','above'],['を我慢する','stand'],['まだ','yet'],['を含む','include'],
-['握る','hold'],['二酸化炭素','carbon dioxide'],['から連絡がある','hear from'],['当てはまる','apply'],['するのに十分','enough to'],
-['目が覚める','wake'],['に依存する','depend on'],['爆弾','bomb'],['住民','resident'],['聴衆','audience'],
-['勇敢な','brave'],['消火器','extinguisher'],['鉄','iron'],['する可能性が高い','be likely to'],['貿易','trade'],
-['廊下','hall'],['を必要とする','be in need of'],['良い状態で','in good shape'],['に必要事項を記入する','fill in'],['首都','capital'],
-['人','person'],['を主催する','run'],['飛行','flight'],['道に迷う','get lost'],['再生可能な','renewable'],
-['常に','all the time'],['詩','poem'],['人に求める','ask 人 for'],['を寄付する','donate'],['始まる','begin'],
-['巣','nest'],['として知られている','be known as'],['を輸入する','import'],['秘密','secret'],['与えた','given'],
-['進歩','progress'],['未使用の','unused'],['ももない','neither'],['全体で','as a whole'],['持ち帰り','to go'],
+['法律','law'],['場所','site'],['を探索する','search for'],['決定','decision'],['詳細に','in detail'],
+['増加','growth'],['文房具','stationery'],['上に','above'],['を我慢する','stand'],['まだ','yet'],
+['を含む','include'],['握る','hold'],['当てはまる','apply'],['目が覚める','wake'],['爆弾','bomb'],
+['住民','resident'],['聴衆','audience'],['勇敢な','brave'],['消火器','extinguisher'],['鉄','iron'],
+['貿易','trade'],['廊下','hall'],['首都','capital'],['人','person'],['飛行','flight'],
+['常に','all the time'],['詩','poem'],['を寄付する','donate'],['始まる','begin'],['巣','nest'],
+['を輸入する','import'],['秘密','secret'],['進歩','progress'],['未使用の','unused'],['全体で','as a whole'],
 ['波','wave'],['円','yen'],['討論','debate'],['子守歌','lullaby'],['羽','feather'],
-['人生を送る','go through'],['紙幣','note'],['目が覚める','awake'],['落ちる','fall'],['気の狂った','crazy'],
-['例えば','for instance'],['ビニール袋','plastic bag'],['討論','discussion'],['中学校','junior high school'],['に立ち寄る','drop by'],
-['金属','metal'],['関係','relation'],['植民地','colony'],['空港','airport'],['過去の','past'],
-['を当てにする','count on'],['成功する','succeed'],['確かな','certain'],['に驚かされる','be amazed at'],['現代的な','modern'],
+['紙幣','note'],['落ちる','fall'],['気の狂った','crazy'],['例えば','for instance'],['討論','discussion'],
+['中学校','junior high school'],['金属','metal'],['関係','relation'],['植民地','colony'],['空港','airport'],
+['過去の','past'],['を当てにする','count on'],['成功する','succeed'],['確かな','certain'],['現代的な','modern'],
 ['を取り除く','get rid of'],['に影響を与える','affect'],['試合','match'],['を超えた所に','beyond'],['社長','president'],
-['同様に','as well'],['さえ','even'],['に満足している','be satisfied with'],['静かに','quietly'],['例えば','for example'],
-['外国語','foreign language'],['血','blood'],['眠る','fall asleep'],['信号','signal'],['に決める','decide to'],
-['抗議する','protest'],['絶滅','extinction'],['素晴らしい','fantastic'],['に属している','belong to'],['喜んで','pleased'],
-['制服','uniform'],['他人','stranger'],['隣人','neighbor'],['意味する','mean'],['勇気','courage'],
-['消しゴム','eraser'],['4分の1','quarter'],['の外に出る','get out of'],['脚','leg'],['これからは','from now'],
-['陸軍','army'],['言語','language'],['宇宙','universe'],['暫くの間','for a while'],['を解決する','solve'],
-['起きている','stay up'],['効果的な','effective'],['を追い求める','pursue'],['足元','step'],['の平均','an average of'],
-['をに関係させる','relate to ～'],['有名な','well-known'],['状況','condition'],['負担','burden'],['木材','wood'],
-['陰','shade'],['商人','merchant'],['息子','son'],['聞いた','heard'],['歩道','sidewalk'],
-['静かな','quiet'],['10億','billion'],['卒業','graduation'],['ところで','by the way'],['を放出する','release'],
-['熱','heat'],['疲れる','get tired'],['多分','perhaps'],['工場','factory'],['その上','besides'],
-['成功した','successful'],['武器','weapon'],['できるだけ早く','as soon as possible'],['小さい','little'],['必要な','necessary'],
-['助けが必要な人','someone in need'],['を広げる','extend'],['幸福','happiness'],['が怖い','be scared of'],['真夜中','midnight'],
-['消費者','consumer'],['起きる','get up'],['頼る','depend'],['このように','this way'],['を信用する','trust'],
-['映画','film'],['正直な','honest'],['大学','college'],['失うこと','loss'],['前','front'],
-['蜂蜜','honey'],['草','grass'],['しばらくして','after a while'],['突然に','suddenly'],['心','heart'],
-['災害','disaster'],['の代わりに','instead of'],['するには過ぎる','too to ～'],['病気','disease'],['弱い','weak'],
-['通り過ぎる','pass by'],['できた','could'],['からまで','from ～ to ～'],['速く','rapidly'],['を充電する','charge'],
-['意味した','meant'],['ふるまい','behavior'],['心地の悪い','uncomfortable'],['題名','title'],['資源','resource'],
-['警察官','police officer'],['恥て','ashamed'],['もう','yet'],['画像','image'],['口','mouth'],
-['に馴染がある','be familiar with'],['の様に見える','seem'],['北','north'],['惑星','planet'],['たとえだとしても','even if'],
-['人にについて聞く','ask 人 about'],['幸運にも','fortunately'],['例外','exception'],['服','cloth'],['確かに','certainly'],
-['ここで食べる','for here'],['確かに','surely'],['へ行く','go to'],['装置','device'],['腕','arm'],
-['に対して責任がある','be responsible for'],['宝物','treasure'],['たった今','just'],['で','at'],['まで','up to'],
-['少なくとも','at least'],['折返し電話する','call back'],['絶滅する','die out'],['座る','sit down'],['の面倒を見る','look after'],
-['集中する','focus'],['人に見せて回る','show 人 around'],['を尊敬する','respect'],['何らかの形で','somehow'],['精神','mind'],
-['火事','fire'],['へ出かける','leave for'],['神','god'],['目の見えない','blind'],['に気づいている','be aware of'],
-['取り戻す','take it back'],['前へ','forward'],['涙','tear'],['従業員','employee'],['生なまの','raw'],
-['存続','survival'],['実現する','realize'],['原子力','nuclear power'],['道路','road'],['種','species'],
-['弁護士','lawyer'],['駐車場','parking lot'],['を見る','look at'],['からたくさん学ぶ','learn a lot from'],['かなり','pretty'],
-['成功','success'],['で一杯の','be full of'],['を首にする','fire'],['一生懸命する','try hard'],['彼自身を','himself'],
-['眠い','sleepy'],['かなり','quite'],['離れて','away'],['横たわる','lie'],['などなど','and so on'],
-['に対して親切な','kind to'],['怖がって','scared'],['嫌う','dislike'],['前方に','ahead'],['許す','excuse'],
-['時代','period'],['気をつけてね','Take care.'],['おかえりなさい','Welcome back.'],['久しぶり','Long time no see.'],['はい、どうぞ','Here you are.'],
-['どうぞお先に','After you.'],['問題ないよ','No problem.'],['どういたしまして','You\'re welcome.'],['大丈夫ですよ','That\'s all right.'],['気にしないで','Never mind.'],
-['しかたないよ','It can\'t be helped.'],['感謝しています','I appreciate it.'],['よろこんで','My pleasure.'],['おじゃましてすみません','Sorry to bother you.'],['とにかくありがとう','Thank you anyway.'],
-['借りができたよ','I owe you one.'],['いえいえ','Don\'t mention it.'],['ちょっと待ってください','Please wait a minute.'],['入ってもいいですか','May I come in?'],['質問してもいいですか','Can I ask a question?'],
-['もう一度言ってくれますか','Could you say that again?'],['もっとゆっくり話てください','Please speak more slowly.'],['道を教えてくれますか','Could you show me the way?'],['試着してもいいですか','Can I try it on?'],['あとで電話してください','Please call me later.'],
-['これを運んでくれる？','Can you carry this for me?'],['この本を借りてもいいですか','May I borrow this book?'],['電気を消してください','Please turn off the light.'],['手伝いましょうか','Shall I help you?'],['手伝わせてください','Let me help you.'],
-['それをあなたのために運ぶよ','I\'ll carry it for you.'],['ドアを開けるよ','I\'ll get the door.'],['折返し電話するよ','I\'ll call you back.'],['教えてね','Let me know.'],['何か必要なら言ってね','Tell me if you need anything.'],
-['すぐ戻るよ','I\'ll be right back.'],['バスで行かない？','Why don\'t we take a bus?'],['コーヒーはどう？','How about some coffee?'],['今始めようか','Shall we start now?'],['今夜は外食しよう','Let\'s eat out tonight.'],
-['彼女に聞いてみたら？','Why don\'t you ask her?'],['これはどう？','How about this one?'],['休憩しよう','Let\'s take a break.'],['テニスをしようか','Shall we play tennis?'],['泳ぎに行かない？','Why don\'t we go swimming?'],
-['正午に会おう','Let\'s meet at noon.'],['次の日曜日はどう？','How about next Sunday?'],['映画を見ようか','Shall we watch a movie?'],['早く出発しよう','Let\'s leave early.'],['いっしょに来たら？','Why don\'t you come with us?'],
-['もうすぐ9時です','It\'s almost nine.'],['今日の午後は空いています','I\'m free this afternoon.'],['明日は予定があります','I have plans tomorrow.'],['月曜日に出発します','I\'m leaving on Monday.'],['電車はもうすぐ出ます','The train leaves soon.'],
-['急がないと','We should hurry.'],['今向かっています','I\'m on my way.'],['2時に着きます','I\'ll be there at two.'],['10時に始まります','It starts at ten.'],['何時に会いましょうか','What time should we meet?'],
-['今忙しいですか','Are you busy now?'],['出かける準備ができました','I\'m ready to go.'],['時間はたっぷりあります','We have plenty of time.'],['少し遅れています','I\'m running late.'],['今朝テストがありました','We had a test this morning.'],
-['宿題を忘れました','I forgot my homework.'],['辞書が必要です','I need my dictionary.'],['レポートを提出してください','Please hand in your report.'],['早退しました','I left school early.'],['今日は練習がありません','We don\'t have practice today.'],
-['試験勉強をしなければなりません','I have to study for the exam.'],['コンピューターを使ってもいいですか','May I use the computer?'],['授業は終です','The class is over.'],['教科書を開いてください','Open your textbooks.'],['答がわかりません','I don\'t know the answer.'],
-['数学を手伝ってくれますか','Could you help me with math?'],['いい点を取りました','I got a good score.'],['テストが心配です','I\'m nervous about the test.'],['いらっしゃいませ','Can I help you?'],['見ているだけです','I\'m just looking.'],
-['もっと大きいサイズはありますか','Do you have a larger size?'],['これを試着してもいいですか','Can I try this on?'],['これにします','I\'ll take it.'],['クレジットカードは使えますか','Do you take credit cards?'],['今日はセールです','It\'s on sale today.'],
-['プレゼントを探しています','I\'m looking for a gift.'],['高すぎます','It\'s too expensive.'],['青はありますか','Do you have it in blue?'],['包んでもらえますか','Can you wrap it, please?'],['お金が足りません','I\'m out of money.'],
-['おつりです','Here is your change.'],['サラダをお願いします','I\'d like a salad, please.'],['お水をいただけますか','Could I have some water?'],['メニューを見てもいいですか','May I see the menu?'],['注文の準備ができました','I\'m ready to order.'],
-['トマトは抜いてください','No tomatoes, please.'],['料理がおいしいです','The food is delicious.'],['私には辛すぎます','It\'s too spicy for me.'],['お会計をお願いします','Could we have the bill?'],['同じものをお願いします','I\'ll have the same.'],
-['朝食はついていますか','Is breakfast included?'],['おなかいっぱいです','I\'m full.'],['少し残しておいて','Save some for me.'],['いいにおいがします','This smells good.'],['肉は食べません','I don\'t eat meat.'],
-['駅に行きます','I\'m going to the station.'],['どのバスに乗ればいいですか','Which bus should I take?'],['電車に乗り遅れました','We missed the train.'],['この席は空いていません','This seat is taken.'],['どのくらいかかりますか','How long does it take?'],
-['歩いて10分です','It\'s a ten-minute walk.'],['角を左に曲がってください','Turn left at the corner.'],['まっすぐ進んでください','Go straight ahead.'],['この道で合っていますか','Is this the right way?'],['間違った駅で降りました','I got off at the wrong station.'],
-['降りるときに教えてください','Please tell me when to get off.'],['パスポートが見当たりません','My passport is missing.'],['寒くなってきました','It\'s getting cold.'],['傘を持って行って','Take an umbrella with you.'],['春がいちばん好きな季節です','Spring is my favorite season.'],
-['外に出るには寒すぎます','It\'s too cold to go out.'],['もうすぐ夏休みです','Summer vacation starts soon.'],['紅葉が大好きです','I love autumn leaves.'],['日がさしてきました','The sun is coming out.'],['気分はどうですか','How are you feeling?'],
-['熱があります','I have a fever.'],['頭が痛いです','I have a headache.'],['風邪をひきました','I caught a cold.'],['少し休んだほうがいいよ','You should get some rest.'],['この薬を飲んでください','Take this medicine.'],
-['もうずっとよくなりました','I feel much better now.'],['おなかが痛いです','My stomach hurts.'],['医者に診てもらう必要があります','I need to see a doctor.'],['夜更かししないで','Don\'t stay up late.'],['水をたくさん飲んで','Drink plenty of water.'],
-['足首をひねりました','I twisted my ankle.'],['少し疲れています','I\'m a little tired.'],['早くよくなってね','Get well soon.'],['こちらが好きです','I like this one.'],['辛い食べ物は好きではありません','I don\'t like spicy food.'],
-['それはよさそうです','It sounds great.'],['それはいい考えです','That\'s a good idea.'],['あなたに賛成です','I agree with you.'],['コーヒーよりお茶のほうが好きです','I prefer tea to coffee.'],['これは私のいちばん好きな歌です','This is my favorite song.'],
-['美術に興味があります','I\'m interested in art.'],['読書を楽しんでいます','I enjoy reading.'],['おいしそうです','It looks delicious.'],['それは私には難しすぎます','That\'s too difficult for me.'],['毎日練習します','I practice every day.'],
-['学校のチームに入っています','I\'m on the school team.'],['試合はもうすぐ始まります','The game starts soon.'],['試合に勝ちました','We won the match.'],['1点差で負けました','We lost by one point.'],['少し不安です','I\'m a little worried.'],
-['みんなを応援しよう','Let\'s cheer for them.'],['あまり練習しませんでした','I didn\'t practice much.'],['すばらしい試合でした','That was a great game.'],['伝言を残してください','Please leave a message.'],['ケンさんをお願いします','Can I speak to Ken?'],
-['少々お待ちください','Hold on, please.'],['話し中です','The line is busy.'],['あとでメッセージするね','I\'ll text you later.'],['携帯の電池が切れました','My phone is out of battery.'],['聞こえますか','Can you hear me?'],
-['電波が悪いです','The connection is bad.'],['写真を送るね','I\'ll send you the photo.'],['メールを確認してください','Check your email, please.'],['メッセージを受け取りました','I got your message.'],['すみません、番号を間違えました','Sorry, wrong number.'],
-['折返し電話してください','Please call me back.'],['かぎが見つかりません','I can\'t find my key.'],['財布をなくしました','I lost my wallet.'],['自転車がこわれています','My bike is broken.'],['切符を忘れました','I forgot my ticket.'],
-['それを家に置いてきました','I left it at home.'],['何かおかしいです','Something is wrong.'],['靴がぬれています','My shoes are wet.'],['まちがえました','I made a mistake.'],['よくがんばったね','You did your best.'],
-['あなたを誇りに思うよ','I\'m proud of you.'],['そういうこともあるよ','That happens sometimes.'],['元気を出して','Cheer up.'],['きっとうまくいくよ','You\'ll be fine.'],['ゆっくりでいいよ','Take your time.'],
-['あきらめずに続けて','Keep trying.'],['それは残念だね','That\'s too bad.'],['おめでとう','Congratulations.'],['あなたのことがうれしいよ','I\'m happy for you.'],['びっくりした','What a surprise.'],
-['楽しそう','Sounds fun.'],['それを聞いてうれしいです','I\'m glad to hear that.'],['ただいま','I\'m home.'],['ごはんができたよ','Dinner is ready.'],['テーブルを準備してください','Please set the table.'],
-['ドアのかぎを忘れないで','Don\'t forget to lock the door.'],['ごみを出してくれる？','Can you take out the trash?'],['洗濯をしています','I\'m doing the laundry.'],['部屋を片づけてください','Please clean your room.'],['部屋が暗いです','The room is dark.'],
-['電気をつけてください','Turn on the light, please.'],['駅前で会いましょう','Let\'s meet in front of the station.'],['6時までに戻ります','I\'ll be back by six.'],['約束があります','I have an appointment.'],['コピーを取る必要があります','I need to make a copy.'],
-['渋滞にはまっていました','I was stuck in traffic.'],['すぐそこの角です','It\'s just around the corner.'],['昼休み中です','I\'m on my lunch break.'],['また行きたいです','I want to go again.'],['これが初めてです','This is my first time.'],
-['これで2回目です','This is my second time.'],['楽しみにしています','I\'m looking forward to it.'],['そこには大きな湖があります','There\'s a big lake there.'],['人が多すぎます','It\'s too crowded.'],['それは私のケーキです','It\'s my piece of cake.'],
+['同様に','as well'],['さえ','even'],['静かに','quietly'],['外国語','foreign language'],['血','blood'],
+['信号','signal'],['に決める','decide to'],['抗議する','protest'],['絶滅','extinction'],['素晴らしい','fantastic'],
+['喜んで','pleased'],['制服','uniform'],['他人','stranger'],['隣人','neighbor'],['意味する','mean'],
+['勇気','courage'],['消しゴム','eraser'],['脚','leg'],['これからは','from now'],['陸軍','army'],
+['言語','language'],['宇宙','universe'],['を解決する','solve'],['起きている','stay up'],['効果的な','effective'],
+['を追い求める','pursue'],['足元','step'],['有名な','well-known'],['状況','condition'],['負担','burden'],
+['木材','wood'],['陰','shade'],['商人','merchant'],['息子','son'],['聞いた','heard'],
+['歩道','sidewalk'],['静かな','quiet'],['10億','billion'],['卒業','graduation'],['ところで','by the way'],
+['を放出する','release'],['熱','heat'],['多分','perhaps'],['工場','factory'],['その上','besides'],
+['成功した','successful'],['武器','weapon'],['小さい','little'],['必要な','necessary'],
+['を広げる','extend'],['幸福','happiness'],['真夜中','midnight'],['消費者','consumer'],['起きる','get up'],
+['頼る','depend'],['を信用する','trust'],['映画','film'],['正直な','honest'],['大学','college'],
+['前','front'],['蜂蜜','honey'],['草','grass'],['突然に','suddenly'],['心','heart'],
+['災害','disaster'],['病気','disease'],['弱い','weak'],['できた','could'],['速く','rapidly'],
+['を充電する','charge'],['意味した','meant'],['ふるまい','behavior'],['心地の悪い','uncomfortable'],['題名','title'],
+['資源','resource'],['警察官','police officer'],['恥て','ashamed'],['もう','yet'],['画像','image'],
+['口','mouth'],['の様に見える','seem'],['北','north'],['惑星','planet'],
+['幸運にも','fortunately'],['例外','exception'],['服','cloth'],['確かに','certainly'],['装置','device'],
+['腕','arm'],['宝物','treasure'],['たった今','just'],['で','at'],['少なくとも','at least'],
+['絶滅する','die out'],['座る','sit down'],['集中する','focus'],['を尊敬する','respect'],['精神','mind'],
+['火事','fire'],['神','god'],['目の見えない','blind'],['前へ','forward'],['涙','tear'],
+['従業員','employee'],['存続','survival'],['実現する','realize'],['原子力','nuclear power'],['道路','road'],
+['種','species'],['弁護士','lawyer'],['駐車場','parking lot'],['かなり','pretty'],['成功','success'],
+['を首にする','fire'],['一生懸命する','try hard'],['眠い','sleepy'],['かなり','quite'],['離れて','away'],
+['横たわる','lie'],['前方に','ahead'],['許す','excuse'],['時代','period'],
+['どうぞお先に','After you.'],['問題ないよ','No problem.'],['どういたしまして','You\'re welcome.'],
+['大丈夫ですよ','That\'s all right.'],['気にしないで','Never mind.'],['感謝しています','I appreciate it.'],
+['よろこんで','My pleasure.'],['とにかくありがとう','Thank you anyway.'],['借りができたよ','I owe you one.'],
+['いえいえ','Don\'t mention it.'],['入ってもいいですか','May I come in?'],['おいしそうです','It looks delicious.'],
+['それはよさそうです','It sounds great.'],['それはいい考えです','That\'s a good idea.'],
+['早くよくなってね','Get well soon.'],['元気を出して','Cheer up.'],['きっとうまくいくよ','You\'ll be fine.'],
+['ゆっくりでいいよ','Take your time.'],['あきらめずに続けて','Keep trying.'],['それは残念だね','That\'s too bad.'],
+['おめでとう','Congratulations.'],['びっくりした','What a surprise.'],['楽しそう','Sounds fun.'],
+['ただいま','I\'m home.'],['ごはんができたよ','Dinner is ready.'],['少し不安です','I\'m a little worried.'],
+['少し疲れています','I\'m a little tired.'],['おなかいっぱいです','I\'m full.'],['いいにおいがします','This smells good.'],
+['肉は食べません','I don\'t eat meat.'],['電波が悪いです','The connection is bad.'],
+['お金が足りません','I\'m out of money.'],['高すぎます','It\'s too expensive.'],['寒くなってきました','It\'s getting cold.'],
+['熱があります','I have a fever.'],['頭が痛いです','I have a headache.'],['風邪をひきました','I caught a cold.'],
+['おなかが痛いです','My stomach hurts.'],['夜更かししないで','Don\'t stay up late.'],['財布をなくしました','I lost my wallet.'],
+['まちがえました','I made a mistake.'],['よくがんばったね','You did your best.'],['あなたを誇りに思うよ','I\'m proud of you.'],
+['そういうこともあるよ','That happens sometimes.'],['あなたのことがうれしいよ','I\'m happy for you.'],
+['それを聞いてうれしいです','I\'m glad to hear that.'],['テーブルを準備してください','Please set the table.'],
+['ドアのかぎを忘れないで','Don\'t forget to lock the door.'],['洗濯をしています','I\'m doing the laundry.'],
+['部屋が暗いです','The room is dark.'],['電気をつけてください','Turn on the light, please.'],
+['約束があります','I have an appointment.'],['渋滞にはまっていました','I was stuck in traffic.'],
+['昼休み中です','I\'m on my lunch break.'],['また行きたいです','I want to go again.'],
+['これが初めてです','This is my first time.'],['楽しみにしています','I\'m looking forward to it.'],
+['人が多すぎます','It\'s too crowded.'],['今今向かっています','I\'m on my way.'],
+['急がないと','We should hurry.'],['この道で合っていますか','Is this the right way?'],
+['どのくらいかかりますか','How long does it take?'],['歩いて10分です','It\'s a ten-minute walk.'],
+['角を左に曲がってください','Turn left at the corner.'],['まっすぐ進んでください','Go straight ahead.'],
+['パスポートが見つかりません','My passport is missing.'],['傘を持って行って','Take an umbrella with you.'],
+['外に出るには寒すぎます','It\'s too cold to go out.'],['もうすぐ夏休みです','Summer vacation starts soon.'],
+['気分はどうですか','How are you feeling?'],['少し休んだほうがいいよ','You should get some rest.'],
+['もうずっとよくなりました','I feel much better now.'],['医者に診てもらう必要があります','I need to see a doctor.'],
+['水をたくさん飲んで','Drink plenty of water.'],['自転車がこわれています','My bike is broken.'],
+['何かおかしいです','Something is wrong.'],['靴がぬれています','My shoes are wet.'],
+['今忙しいですか','Are you busy now.'],['出かける準備ができました','I\'m ready to go.'],
+['少し遅れています','I\'m running late.'],['宿題を忘れました','I forgot my homework.'],
+['辞書が必要です','I need my dictionary.'],['今日は練習がありません','We don\'t have practice today.'],
+['答がわかりません','I don\'t know the answer.'],['いい点を取りました','I got a good score.'],
+['テストが心配です','I\'m nervous about the test.'],['見ているだけです','I\'m just looking.'],
+['これにします','I\'ll take it.'],['今日はセールです','It\'s on sale today.'],
+['高すぎます','It\'s too expensive.'],['おつりです','Here is your change.'],
+['注文の準備ができました','I\'m ready to order.'],['料理がおいしいです','The food is delicious.'],
+['私には辛すぎます','It\'s too spicy for me.'],['朝食はついていますか','Is breakfast included?'],
+['駅に行きます','I\'m going to the station.'],['電車に乗り遅れました','We missed the train.'],
+['この席は空いていません','This seat is taken.'],['試合はもうすぐ始まります','The game starts soon.'],
+['試合に勝ちました','We won the match.'],['1点差で負けました','We lost by one point.'],
+['伝言を残してください','Please leave a message.'],['少々お待ちください','Hold on, please.'],
+['話し中です','The line is busy.'],['携帯の電池が切れました','My phone is out of battery.'],
+['聞こえますか','Can you hear me?'],['写真を送るね','I\'ll send you the photo.'],
+['メッセージを受け取りました','I got your message.'],['折返し電話してください','Please call me back.'],
+['かぎが見つかりません','I can\'t find my key.'],['切符を忘れました','I forgot my ticket.'],
+['それを家に置いてきました','I left it at home.'],['足首をひねりました','I twisted my ankle.'],
+['こちらが好きです','I like this one.'],['あなたに賛成です','I agree with you.'],
+['美術に興味があります','I\'m interested in art.'],['読書を楽しんでいます','I enjoy reading.'],
+['学校のチームに入っています','I\'m on the school team.'],['すばらしい試合でした','That was a great game.'],
+['駅前で会いましょう','Let\'s meet in front of the station.'],
+['6時までに戻ります','I\'ll be back by six.'],['コピーを取る必要があります','I need to make a copy.'],
+['そこには大きな湖があります','There\'s a big lake there.'],
 ];
-const WORDS=RAW.map(([jp,en])=>{
-  const wc=en.trim().split(/\s+/).length;
-  const lv=wc===1&&en.length<=5?1:wc<=2&&en.length<=12?2:3;
-  return {jp,en,lv};
-});
 
-const ALTS={airplane:['plane','aeroplane'],autumn:['fall'],store:['shop']};
+// ===== カテゴリ分類 =====
+// easy: 1語 ≤5文字, mid: 1語 6-7文字, hard: 1語 ≥8文字, short: 2語フレーズ, long: 3語以上フレーズ
+function _cat(en){
+  const wc=en.trim().split(/\s+/).length;
+  if(wc>=3)return'long';
+  if(wc===2)return'short';
+  if(en.length<=5)return'easy';
+  if(en.length<=7)return'mid';
+  return'hard';
+}
+function _lv(en){
+  const wc=en.trim().split(/\s+/).length;
+  return wc===1&&en.length<=5?1:wc<=2&&en.length<=12?2:3;
+}
+const WORDS=RAW.map(([jp,en])=>({jp,en,lv:_lv(en),cat:_cat(en)}));
+
+// ===== 敵ごとの出題カテゴリ =====
+// 0:easy, 1:mid, 2:short, 3:hard, 4:all mix, 5:long, 6:hard+long
+const ENEMY_CATS=[
+  ['easy'],
+  ['mid'],
+  ['short'],
+  ['hard'],
+  ['easy','mid','short','hard','long'],
+  ['long'],
+  ['hard','long'],
+];
+
+let POOLS={}, POOL_IDX={};
+function buildPools(){
+  ['easy','mid','hard','short','long'].forEach(c=>{
+    const w=WORDS.filter(x=>x.cat===c);
+    POOLS[c]=shuffle(w.length>0?w:WORDS);
+    POOL_IDX[c]=0;
+  });
+}
+function pickWord(eTypeIdx){
+  const cats=ENEMY_CATS[Math.min(eTypeIdx,ENEMY_CATS.length-1)];
+  const c=cats[Math.floor(Math.random()*cats.length)];
+  const pool=POOLS[c]||POOLS['easy'];
+  if(POOL_IDX[c]>=pool.length){
+    POOLS[c]=shuffle([...pool]);
+    POOL_IDX[c]=0;
+  }
+  return pool[POOL_IDX[c]++];
+}
+
+const ALTS={airplane:['plane','aeroplane'],autumn:['fall'],store:['shop'],'let\'s':['lets']};
 
 const STAGES=[
-  {name:'見習い',    img:'player1.png', emoji:'🧙', kills:0},
-  {name:'冒険者',    img:'player2.png', emoji:'🧝', kills:3},
-  {name:'勇者',      img:'player3.png', emoji:'🦸', kills:7},
-  {name:'伝説の英雄',img:'player4.png', emoji:'👑', kills:12},
+  {name:'見習い',img:'player1.png',emoji:'🧙',kills:0},
+  {name:'冒険者',img:'player2.png',emoji:'🧝',kills:3},
+  {name:'勇者',img:'player3.png',emoji:'🦸',kills:7},
+  {name:'伝説の英雄',img:'player4.png',emoji:'👑',kills:12},
 ];
-
 const ENEMIES=[
-  {name:'スライム',   img:'enemy1.png', emoji:'🟢', hp:5},
-  {name:'ドラキ',   img:'enemy2.png', emoji:'🦇', hp:7},
-  {name:'ゾンビ',   img:'enemy3.png', emoji:'👺', hp:9},
-  {name:'スケルトン', img:'enemy4.png', emoji:'💀', hp:11},
-  {name:'ゴブリン',     img:'enemy5.png', emoji:'🧟', hp:14},
-  {name:'アラクネ',   img:'enemy6.png', emoji:'🕷️', hp:18},
-  {name:'ドラゴン',   img:'enemy7.png', emoji:'🐉', hp:24},
+  {name:'スライム',img:'enemy1.png',emoji:'🟢',hp:5},
+  {name:'コウモリ',img:'enemy2.png',emoji:'🦇',hp:8},
+  {name:'ゴブリン',img:'enemy3.png',emoji:'👺',hp:10},
+  {name:'スケルトン',img:'enemy4.png',emoji:'💀',hp:12},
+  {name:'ゾンビ',img:'enemy5.png',emoji:'🧟',hp:16},
+  {name:'アラクネ',img:'enemy6.png',emoji:'🕷️',hp:21},
+  {name:'ドラゴン',img:'enemy7.png',emoji:'🐉',hp:27},
 ];
-
 const DIFF_INFO={
   1:{label:'★☆☆ かんたん',cls:'lv1',dmgTxt:'⚔️×1'},
-  2:{label:'★★☆ ふつう',  cls:'lv2',dmgTxt:'⚔️×2'},
+  2:{label:'★★☆ ふつう',cls:'lv2',dmgTxt:'⚔️×2'},
   3:{label:'★★★ むずかしい',cls:'lv3',dmgTxt:'⚔️×3'},
 };
 
-// --- Audio ---
-const BGM=new Audio('bgm.mp3'); BGM.loop=true; BGM.volume=0.5;
-const SE={attack:new Audio('se_attack.mp3'),hint:new Audio('se_hint.mp3'),levelup:new Audio('se_levelup.mp3')};
+// ===== 音声 =====
+const BGM=new Audio('bgm.mp3');BGM.loop=true;BGM.volume=0.5;
+const SE={
+  attack:new Audio('se_attack.mp3'),
+  hint:new Audio('se_hint.mp3'),
+  levelup:new Audio('se_levelup.mp3'),
+  defeat:new Audio('se_defeat.mp3'), // 敵撃破音
+};
 function playBGM(){BGM.currentTime=0;BGM.play().catch(()=>{});}
 function stopBGM(){BGM.pause();BGM.currentTime=0;}
 function playSE(n){const s=SE[n];if(!s)return;s.currentTime=0;s.play().catch(()=>{});}
 
-let S={},words=[],wIdx=0,locked=false;
+let S={},locked=false;
 
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 
 function initGame(){
-  words=shuffle(WORDS);wIdx=0;
+  buildPools();
   const e=ENEMIES[0];
-  S={screen:'battle',pHP:8,pMaxHP:8,kills:0,stageIdx:0,eTypeIdx:0,
-     eHP:e.hp,eMaxHP:e.hp,score:0,streak:0,maxStreak:0,ok:0,ng:0,
-     hints:3,hintShown:false,hintText:'',wrongData:null};
+  S={
+    screen:'battle',pHP:8,pMaxHP:8,kills:0,stageIdx:0,eTypeIdx:0,
+    eHP:e.hp,eMaxHP:e.hp,score:0,streak:0,maxStreak:0,ok:0,ng:0,
+    hints:3,hintShown:false,hintText:'',wrongData:null,
+    word:pickWord(0),
+  };
   locked=false;
   playBGM();
   render();
   setTimeout(()=>document.getElementById('ai')?.focus(),80);
 }
 
-function word(){if(wIdx>=words.length){words=shuffle(WORDS);wIdx=0;}return words[wIdx];}
-
 function stageIdx(k){let s=0;for(let i=STAGES.length-1;i>=0;i--){if(k>=STAGES[i].kills){s=i;break;}}return s;}
 
-function makeHint(en){return en[0].toUpperCase()+' '+Array.from({length:en.length-1},()=>'_').join(' ')+'　（'+en.length+'文字）';}
+// ===== ヒント生成 =====
+function makeHint(en){
+  const words=en.trim().split(/\s+/);
+  if(words.length>=2){
+    // フレーズ → キーワードを表示
+    const stop=new Set(['a','an','the','to','in','on','at','of','be','is','i','you','we','it','my','do','how','what','why','no','so','if','by','as','not','get','let','can','may','up','out','for','and','or','but','too','very','all','go']);
+    const key=words.find(w=>!stop.has(w.toLowerCase().replace(/\W/g,''))&&w.replace(/\W/g,'').length>1)||words[0];
+    return `🔑「${key.replace(/\W/g,'')}」が入るフレーズ（${words.length}語）`;
+  }
+  // 1語: 4文字以内→頭1文字, 5文字以上→頭2文字
+  const prefix=en.length<=4?1:2;
+  const shown=en.slice(0,prefix);
+  const blanks=Array.from({length:Math.max(0,en.length-prefix)},()=>'_').join(' ');
+  return `${shown}${blanks?' '+blanks:''}　（${en.length}文字）`;
+}
 
 function check(ans,en){if(ans===en)return true;return(ALTS[en]||[]).includes(ans);}
+
+function advanceWord(){
+  S.hintShown=false;S.hintText='';
+  S.word=pickWord(S.eTypeIdx);
+}
 
 function showHintMagic(){
   if(locked||S.hints<=0||S.hintShown)return;
   S.hints--;S.hintShown=true;S.wrongData=null;
-  S.hintText=makeHint(word().en);
+  S.hintText=makeHint(S.word.en);
   playSE('hint');
   render();
   document.getElementById('ai')?.focus();
@@ -443,14 +484,15 @@ function showHintMagic(){
 
 function handleEscape(){
   if(locked)return;
-  const w=word();locked=true;
-  S.hintShown=false;S.hintText='';S.streak=0;
-  S.wrongData={user:'（逃げた）',correct:w.en.toLowerCase(),escaped:true};
+  const correct=S.word.en.toLowerCase();
+  locked=true;S.streak=0;
+  S.wrongData={user:'（逃げた）',correct,escaped:true};
   S.ng++;
   anim('pe','a-shake',400);
   dmgNum('pd','💨 -1');
   msg('逃げた！ HP-1…','ng');
-  wIdx++;S.pHP=Math.max(0,S.pHP-1);
+  advanceWord();
+  S.pHP=Math.max(0,S.pHP-1);
   if(S.pHP<=0){stopBGM();setTimeout(()=>{S.screen='gameover';render();},800);}
   else{setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},500);}
 }
@@ -461,24 +503,33 @@ function handleSubmit(){
   if(!inp)return;
   const ans=inp.value.trim().toLowerCase();
   if(!ans)return;
-  const w=word();const correct=w.en.toLowerCase();const dmg=w.lv;
-  locked=true;S.hintShown=false;S.hintText='';S.wrongData=null;
+  const w=S.word;
+  const correct=w.en.toLowerCase();
+  const dmg=w.lv;
+  locked=true;
 
   if(check(ans,correct)){
     S.ok++;S.streak++;if(S.streak>S.maxStreak)S.maxStreak=S.streak;
     S.score+=dmg*10+(S.streak>1?(S.streak-1)*3:0);
+    S.wrongData=null;
     inp.classList.add('ok-f');setTimeout(()=>inp.classList.remove('ok-f'),350);
     playSE('attack');anim('pe','a-atkR',450);
     dmgNum('ed','⚔️'.repeat(dmg)+' -'+dmg);
     const msgs=['ナイスアタック！','グッドジョブ！','パーフェクト！','すごい！','やるね！','エクセレント！'];
     msg(msgs[Math.floor(Math.random()*msgs.length)]+' ✨ "'+correct+'"','ok');
-    inp.value='';wIdx++;S.eHP-=dmg;
+    inp.value='';
+    S.eHP-=dmg;
+
     if(S.eHP<=0){
       S.kills++;
+      playSE('defeat'); // 敵撃破SE
       const prevStage=S.stageIdx;S.stageIdx=stageIdx(S.kills);
       const evolved=S.stageIdx>prevStage;
       S.eTypeIdx=Math.min(Math.floor(S.kills/2),ENEMIES.length-1);
-      const nE=ENEMIES[S.eTypeIdx];S.eMaxHP=nE.hp+Math.floor(S.kills/ENEMIES.length)*4;S.eHP=S.eMaxHP;
+      const nE=ENEMIES[S.eTypeIdx];
+      S.eMaxHP=nE.hp+Math.floor(S.kills/ENEMIES.length)*4;S.eHP=S.eMaxHP;
+      S.hintShown=false;S.hintText='';
+      S.word=pickWord(S.eTypeIdx);
       if(S.kills%5===0&&S.pHP<S.pMaxHP){S.pHP=Math.min(S.pMaxHP,S.pHP+1);setTimeout(()=>showHeal(),400);}
       if(evolved){
         setTimeout(()=>{
@@ -488,34 +539,28 @@ function handleSubmit(){
           setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},1100);
         },400);
       } else {setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},450);}
-    } else {setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},350);}
+    } else {
+      advanceWord();
+      setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},350);
+    }
   } else {
     S.ng++;S.streak=0;
-    S.wrongData={user:ans,correct:correct,escaped:false};
+    S.wrongData={user:ans,correct,escaped:false};
     inp.classList.add('ng-f');setTimeout(()=>inp.classList.remove('ng-f'),350);
     anim('pe','a-shake',400);anim('ee','a-atkL',450);
     dmgNum('pd','💔 -1');
     msg('次の問題に進むには再度入力を！','ng');
-    inp.value='';wIdx++;S.pHP=Math.max(0,S.pHP-1);
+    inp.value='';
+    advanceWord();
+    S.pHP=Math.max(0,S.pHP-1);
     if(S.pHP<=0){stopBGM();setTimeout(()=>{S.screen='gameover';render();},800);}
     else{setTimeout(()=>{render();locked=false;document.getElementById('ai')?.focus();},500);}
   }
 }
 
-function anim(id,cls,dur){
-  const el=document.getElementById(id);if(!el)return;
-  el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),dur);
-}
-function dmgNum(cls,txt){
-  const f=document.getElementById('bf');if(!f)return;
-  const el=document.createElement('div');el.className='dmg-num '+cls;el.textContent=txt;
-  f.appendChild(el);setTimeout(()=>el.remove(),950);
-}
-function showHeal(){
-  const f=document.getElementById('bf');if(!f)return;
-  const el=document.createElement('div');el.className='hp-heal';el.textContent='❤️ HP +1 回復！';
-  f.appendChild(el);setTimeout(()=>el.remove(),950);
-}
+function anim(id,cls,dur){const el=document.getElementById(id);if(!el)return;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),dur);}
+function dmgNum(cls,txt){const f=document.getElementById('bf');if(!f)return;const el=document.createElement('div');el.className='dmg-num '+cls;el.textContent=txt;f.appendChild(el);setTimeout(()=>el.remove(),950);}
+function showHeal(){const f=document.getElementById('bf');if(!f)return;const el=document.createElement('div');el.className='hp-heal';el.textContent='❤️ HP +1 回復！';f.appendChild(el);setTimeout(()=>el.remove(),950);}
 function msg(txt,type){const el=document.getElementById('mb');if(!el)return;el.textContent=txt;el.className='msg-box '+(type||'');}
 
 function render(){
@@ -531,23 +576,32 @@ function render(){
 
 function renderStart(){
   const evRows=STAGES.map((s,i)=>
-    `<div class="evol-item"><img src="${s.img}" class="evol-img" onerror="this.style.fontSize='28px';this.outerHTML='<span style=\\'font-size:28px;display:block;margin-bottom:4px\\'>🧙</span>'">${s.name}</div>${i<STAGES.length-1?'<div class="evol-arrow">→</div>':''}`
+    `<div class="evol-item"><img src="${s.img}" class="evol-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:28px">${s.emoji}</span>${s.name}</div>${i<STAGES.length-1?'<div class="evol-arrow">→</div>':''}`
   ).join('');
+  const enemyGuide=[
+    {e:ENEMIES[0],label:'かんたん単語'},
+    {e:ENEMIES[2],label:'短いフレーズ'},
+    {e:ENEMIES[5],label:'長いフレーズ'},
+    {e:ENEMIES[6],label:'難問混合'},
+  ];
+  const eRow=enemyGuide.map(({e,label})=>`<div style="text-align:center;font-size:11px;color:rgba(255,255,255,.6)"><img src="${e.img}" style="width:36px;height:36px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 3px" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:26px">${e.emoji}</span>${label}</div>`).join('<div style="font-size:12px;color:rgba(255,255,255,.2);display:flex;align-items:center">→</div>');
   return `<div class="start-screen fade-in">
     <div class="game-title">⚔️ 英検バトル ⚔️</div>
-    <div class="game-subtitle">英検3級の単語を英語で入力して敵を倒せ！<br>難しい単語ほど大ダメージ。わからなければ🔮魔法ヒントを使おう！</div>
+    <div class="game-subtitle">英検3級の単語を英語で入力して敵を倒せ！<br>敵が強くなるほど問題も難しくなる！</div>
     <div class="diff-preview">
-      <div class="dp dp1"><span class="d-star">★☆☆</span>かんたん<br><small>⚔️×1 ダメージ</small></div>
-      <div class="dp dp2"><span class="d-star">★★☆</span>ふつう<br><small>⚔️×2 ダメージ</small></div>
-      <div class="dp dp3"><span class="d-star">★★★</span>むずかしい<br><small>⚔️×3 ダメージ</small></div>
+      <div class="dp dp1"><span class="d-star">★☆☆</span>かんたん<br><small>⚔️×1</small></div>
+      <div class="dp dp2"><span class="d-star">★★☆</span>ふつう<br><small>⚔️×2</small></div>
+      <div class="dp dp3"><span class="d-star">★★★</span>むずかしい<br><small>⚔️×3</small></div>
     </div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-bottom:18px;background:rgba(255,255,255,.04);border-radius:12px;padding:10px">${eRow}</div>
     <div class="evol-row">${evRows}</div>
     <button class="start-btn" onclick="initGame()">🗡️ ゲームスタート！</button>
   </div>`;
 }
 
 function renderBattle(){
-  const w=word();const st=STAGES[S.stageIdx];const en=ENEMIES[S.eTypeIdx];
+  const w=S.word;
+  const st=STAGES[S.stageIdx];const en=ENEMIES[S.eTypeIdx];
   const di=DIFF_INFO[w.lv];
   const pPct=Math.max(0,(S.pHP/S.pMaxHP)*100);const ePct=Math.max(0,(S.eHP/S.eMaxHP)*100);
   const dots=Array.from({length:5},(_,i)=>`<div class="sd ${i<Math.min(S.streak,5)?'on':''}"></div>`).join('');
@@ -556,6 +610,9 @@ function renderBattle(){
   const hintBlock=S.hintShown?`<div class="hint-display"><div class="hint-label">🔮 ヒント</div><div class="hint-text">${S.hintText}</div></div>`:'';
   const wrongBlock=S.wrongData?`<div class="wrong-reveal"><div style="font-size:10px;color:rgba(255,150,150,.6);margin-bottom:3px">${S.wrongData.escaped?'💨 逃げた問題の正解':'📖 前の問題の正解'}</div><div class="wr-row user-ans"><span class="wr-icon">✗</span><span>あなたの答え：</span><span class="wr-word">${S.wrongData.user}</span></div><div class="wr-row correct-ans"><span class="wr-icon">✓</span><span>正解：</span><span class="wr-word">${S.wrongData.correct}</span></div></div>`:'';
   const wbState=S.wrongData?'wrong-state':'normal';
+  // 敵の問題タイプ表示
+  const catLabels=['やさしい単語','普通の単語','短いフレーズ','難しい単語','混合','長いフレーズ','難問混合'];
+  const catLabel=catLabels[S.eTypeIdx]||'';
 
   return `<div class="battle-screen fade-in">
     <div class="top-bar">
@@ -583,13 +640,13 @@ function renderBattle(){
       </div>
       <div class="hp-con">
         <div class="hp-label"><span>💢 ${en.name}</span><span>${S.eHP}/${S.eMaxHP}</span></div>
-        <div class="hp-track"><div class="hp-fill en ${ePct<30?'lo':''}" style="width:${Math.max(0,ePct)}%"></div></div>
+        <div class="hp-track"><div class="hp-fill en ${ePct<30?'lo':''}" style="width:${ePct}%"></div></div>
       </div>
     </div>
     <div class="word-box ${wbState}">
       <div class="diff-row">
         <span class="diff-badge ${di.cls}">${di.label}</span>
-        <span class="dmg-badge">${di.dmgTxt} ダメージ</span>
+        <span class="dmg-badge" style="font-size:10px;color:rgba(255,255,255,.4)">${catLabel}　${di.dmgTxt}</span>
       </div>
       <div class="jp-word">${w.jp}</div>
       <div class="word-sub">${S.wrongData?'':'英語で入力してください'}</div>
